@@ -41,8 +41,10 @@ https://blog.securedapp.io/wp-json/*                               https://secur
 /careers/                                                          /about 301!
 /dpdp-compliance-platform/hospitals                                /dpdp-compliance-platform/healthcare 301!
 /dpdp-compliance-platform/hospitals/                               /dpdp-compliance-platform/healthcare 301!
-/privacy-policy/                                                   /privacy-policy 301!
-/terms-of-service/                                                 /terms-of-service 301!
+/securecms/privacy-policy                                          /privacy-policy 301!
+/securecms/privacy-policy/                                         /privacy-policy 301!
+/securecms/terms-of-service                                        /terms-of-service 301!
+/securecms/terms-of-service/                                       /terms-of-service 301!
 /blog/category/*                                                  https://blog.securedapp.io/category/:splat 301!
 /blog/smartcontracts-in-the-music-industry                             https://blog.securedapp.io/smart-contracts-in-the-music-industry-revolutionizing-royalties-and-rights-management/ 301!
 /blog/smart-                                                           https://blog.securedapp.io/ 301!
@@ -104,7 +106,9 @@ https://blog.securedapp.io/wp-json/*                               https://secur
 /how-tokenization-can-make-rwa                                     /tokenization-platform 301!
 /blog/how-tokenization-can-make-rwa                                /tokenization-platform 301!
 /blog/how-much-does-smart-contract-audit-cost                      /blockchain-security/smart-contract-security-audit 301!
-/blog/security-concerns-in-web3-and-securedapp                     /blog/security-concerns-in-web3-and-securedapp's-solution 301!
+/blog/security-concerns-in-web3-and-securedapp                     https://blog.securedapp.io/ 301!
+/blog/security-concerns-in-web3-and-securedapp's-solution          https://blog.securedapp.io/ 301!
+/blog/blockchain_technology_v1                                     https://blog.securedapp.io/blockchain-technology-has-reached-a-pivotal-moment-in-finance-and-security/ 301!
 /blog/how-to-secure-your-nft-marketplace-common-vulnerabilities-to-avoid /nft-marketplace-development-company 301!
 /blog/blockchain-security                                          /web3-security 301!
 /blog/how-to-choose-right-smart-contract-auditor                   /blockchain-security/smart-contract-security-audit 301!

@@ -115,7 +115,7 @@ export default function SecureCMSPrivacyPolicy() {
                 Privacy Policy
               </span>
               <Link
-                href="/securecms/terms-of-service"
+                href="/terms-of-service"
                 className="px-3.5 py-1.5 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 Terms of Service

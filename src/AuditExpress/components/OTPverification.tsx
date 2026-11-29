@@ -2,12 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { FaCheckCircle, FaTimes } from "react-icons/fa";
+import { getApiBaseUrl } from "../../utils/api";
 
 const sendOTP = async ({ email }) => {
   try {
-    const response = await fetch("https://139-59-5-56.nip.io:3443/expressOTP", {
-    // const response = await fetch("http://localhost:8000/expressOTP", {
-
+    const response = await fetch(`${getApiBaseUrl()}/expressOTP`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email }),

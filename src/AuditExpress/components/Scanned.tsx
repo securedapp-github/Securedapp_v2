@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { getApiBaseUrl } from "../../utils/api";
 import Link from "next/link"; // Use Link from next/link
 import Image, { StaticImageData } from "next/image"; // Next.js Image component
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
@@ -95,7 +96,7 @@ const Scanned = () => {
       setError(null);
       try {
         const response = await fetch(
-          "https://139-59-5-56.nip.io:3443/getscansAE",
+          `${getApiBaseUrl()}/getscansAE`,
           {
             method: "POST",
             headers: {

@@ -27,20 +27,24 @@ const Navbar = () => {
   const currentPath = navigate.asPath;
 
   switch (currentPath) {
+    case "/blockchain-security/smart-contract-security-audit":
     case "/solidity-shield":
       nextPath = "/solidity-shield-scan";
       break;
     case "/real-time-blockchain-threat-monitoring":
       nextPath = "https://securewatch.securedapp.io/";
       break;
+    case "/ai-blockchain-investigation-platform":
     case "/blockchain-forensic-investigation-tool":
       nextPath = "https://securetrace.securedapp.io/";
       break;
+    case "/tokenization-platform":
     case "/secure-pad":
       nextPath = "https://securepad.xyz/";
       break;
+    case "/audit-express":
     case "/auditexpress/home":
-      nextPath = "/auditexpress/home";
+      nextPath = "/audit-express";
       break;
     default:
       nextPath = null;

@@ -43,7 +43,7 @@ const solutions = [
       "Audit-ready proof of opt-ins across every channel",
     ],
     to: "/dpdp-compliance-platform",
-    image: "/assets/images/ProductPages/sp/sp-hero.webp",
+    image: "/assets/images/ProductPages/scms/scms-hero.png",
   },
   {
     title: "SecurePad",

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { toast } from "react-toastify";
+import { getApiBaseUrl } from "../../utils/api";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircle, faSun } from "@fortawesome/free-solid-svg-icons";
 import Button from "../common/Button";
@@ -142,11 +143,11 @@ const navigationItems = [
       // },
       {
         name: "SecureCMS Privacy Policy",
-        to: "/securecms/privacy-policy",
+        to: "/privacy-policy",
       },
       {
         name: "SecureCMS Terms of Service",
-        to: "/securecms/terms-of-service",
+        to: "/terms-of-service",
       },
       {
         name: "Workplace Policy",
@@ -221,7 +222,7 @@ const Footer = () => {
       toast.error("Invalid Email");
     } else {
       try {
-        fetch("https://139-59-5-56.nip.io:3443/addSecurewatchUser", {
+        fetch(`${getApiBaseUrl()}/addSecurewatchUser`, {
           method: "POST",
           body: JSON.stringify({
             mail: email,
@@ -321,13 +322,13 @@ const Footer = () => {
       <div className="footer-legacy">
         <div className="footer-legacy-left">
           <Link
-            href="/securecms/privacy-policy"
+            href="/privacy-policy"
           >
             Privacy Policy
           </Link>
           <FontAwesomeIcon size={"2xs"} icon={faCircle} />
           <Link
-            href="/securecms/terms-of-service"
+            href="/terms-of-service"
           >
             Terms of Service
           </Link>

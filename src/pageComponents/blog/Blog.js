@@ -31,7 +31,7 @@ function Blog({ category }) {
   const [selectedTag, setSelectedTags] = useState(category);
 
   // async function getBlogs() {
-  //   const response = await fetch("https://139-59-5-56.nip.io:3443/getBlogList");
+  //   const response = await fetch(`${getApiBaseUrl()}/getBlogList`);
   //   let data = await response.json();
   //   data = data.filter((item) => item.status === 1);
   //   setOriginalBlogs(data);
@@ -73,7 +73,8 @@ function Blog({ category }) {
   };
 
   const toggleTagClick = (tag) => {
-    navigate.push("/blog/category/" + tag);
+    setSelectedTags((prevTag) => (prevTag === tag ? "all" : tag));
+    setCurrentPage(1);
   };
 
   // Pagination state

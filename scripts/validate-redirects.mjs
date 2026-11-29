@@ -49,8 +49,15 @@ function analyzeRules(name, rules) {
 
   for (const [from, to] of fromMap.entries()) {
     // Exact match or normalized path match
+    const isDifferentHost = /^https?:\/\//i.test(to) && !to.startsWith("https://securedapp.io") && !to.startsWith("http://securedapp.io");
+    const normFrom = from.replace(/^https?:\/\/[^\/]+/, "").replace(/\/$/, "");
     const normTo = to.replace(/^https?:\/\/[^\/]+/, "").replace(/\/$/, "");
-    
+
+    // Check for same-path trailing-slash self-loops (e.g. /privacy-policy/ -> /privacy-policy)
+    if (!isDifferentHost && normFrom && normTo && normFrom === normTo && !from.includes("*") && !from.includes(":")) {
+      loops.push({ from, to, type: "self-loop (same path)" });
+    }
+
     // Check if target is another source
     for (const [secondFrom, secondTo] of fromMap.entries()) {
       if (secondFrom === from) continue;

@@ -390,18 +390,4 @@
     <priority>0.70</priority>
   </url>
 
-  <url>
-    <loc>https://securedapp.io/securecms/privacy-policy</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-
-  <url>
-    <loc>https://securedapp.io/securecms/terms-of-service</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-
 </urlset>

@@ -27,9 +27,9 @@ const getAutoTableFinalY = (pdfDoc, fallback = 100) => {
   );
 };
 
+import { API_BASE_URL, getApiBaseUrl } from "../utils/api";
 const logo = "/assets/images/securedapp_logo.svg";
-const apiUrl =
-  process.env.NEXT_PUBLIC_API_BASE ?? "https://139-59-5-56.nip.io:3443";
+const apiUrl = API_BASE_URL;
 
 
 

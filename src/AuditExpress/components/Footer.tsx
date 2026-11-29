@@ -6,6 +6,7 @@ import Image from "next/image";
 import { FaDiscord, FaLinkedin, FaTelegram, FaTwitter } from "react-icons/fa";
 import Link from "next/link";
 import { toast, ToastContainer } from "react-toastify";
+import { getApiBaseUrl } from "../../utils/api";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
@@ -17,7 +18,7 @@ const Footer = () => {
       toast.error("Invalid Email");
     } else {
       try {
-        const response = await fetch("https://139-59-5-56.nip.io:3443/addSecurewatchUser", {
+        const response = await fetch(`${getApiBaseUrl()}/addSecurewatchUser`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -106,7 +107,7 @@ const Footer = () => {
               <ul className="space-y-1" id="poppins-regular">
                 <li>
                   <Link
-                    href="https://securedapp.io/solidity-shield"
+                    href="/blockchain-security/smart-contract-security-audit"
                     className="text-xs text-gray-300 dark:text-black hover:dark:text-green-500 hover:text-green-500"
                   >
                     SolidityShield
