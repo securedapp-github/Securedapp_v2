@@ -35,10 +35,8 @@ https://blog.securedapp.io/wp-json/*                               https://secur
 /compliance/dpdp/                                                      /dpdp-compliance-platform 301!
 /contact-us                                                        /contact 301!
 /contact-us/                                                       /contact 301!
-/career                                                            /about 301!
-/career/                                                           /about 301!
-/careers                                                           /about 301!
-/careers/                                                          /about 301!
+/career                                                            /careers 301!
+/career/                                                           /careers 301!
 /dpdp-compliance-platform/hospitals                                /dpdp-compliance-platform/healthcare 301!
 /dpdp-compliance-platform/hospitals/                               /dpdp-compliance-platform/healthcare 301!
 /securecms/privacy-policy                                          /privacy-policy 301!

@@ -30,12 +30,13 @@ for (const parameter of [
 
 for (const url of [
   "https://securedapp.io/dpdp-compliance-platform/hospitals",
-  "https://securedapp.io/careers",
   "https://securedapp.io/securecms/privacy-policy",
   "https://securedapp.io/securecms/terms-of-service",
 ]) {
   assert.doesNotMatch(sitemap, new RegExp(url.replaceAll(".", "\\.")), `sitemap contains ${url}`);
 }
+
+assert.match(sitemap, /https:\/\/securedapp\.io\/careers/, "sitemap must contain https://securedapp.io/careers");
 
 for (const category of ["blockchain", "finance", "legal", "token", "web3"]) {
   assert.doesNotMatch(sitemap, new RegExp(`https://(?:blog\\.)?securedapp\\.io/(?:blog/)?category/${category}`));
@@ -49,7 +50,7 @@ assert.match(nextConfig, /source: "\/blog\/category\/:path\*"[\s\S]*blog\.secure
 assert.match(blogPage, /export async function getServerSideProps/);
 assert.doesNotMatch(blogPage, /export async function getStaticProps/);
 assert.match(blogPage, /destination: `https:\/\/blog\.securedapp\.io\//);
-assert.match(netlify, /from = "\/careers"[\s\S]*to = "\/about"/);
+assert.match(netlify, /from = "\/career"[\s\S]*to = "\/careers"/);
 assert.match(redirects, /\/blog\/category\/\*\s+https:\/\/blog\.securedapp\.io\/category\/:splat/);
 assert.doesNotMatch(netlify, /from = "https:\/\/blog\.securedapp\.io\/\*"/);
 
@@ -153,8 +154,8 @@ for (const file of [
   );
 }
 
-// Verify deleted page routes
-assert.ok(!fs.existsSync("src/pages/careers.js"), "src/pages/careers.js must be deleted");
+// Verify deleted page routes and restored careers route
+assert.ok(fs.existsSync("src/pages/careers.js"), "src/pages/careers.js must exist");
 assert.ok(!fs.existsSync("src/pages/securecms/privacy-policy.js"), "src/pages/securecms/privacy-policy.js must be deleted");
 assert.ok(!fs.existsSync("src/pages/securecms/terms-of-service.js"), "src/pages/securecms/terms-of-service.js must be deleted");
 

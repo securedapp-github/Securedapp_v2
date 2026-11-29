@@ -229,13 +229,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/careers",
-        destination: "/about",
+        source: "/career",
+        destination: "/careers",
         permanent: true,
       },
       {
-        source: "/careers/",
-        destination: "/about",
+        source: "/career/",
+        destination: "/careers",
         permanent: true,
       },
       {
@@ -285,16 +285,7 @@ const nextConfig = {
         destination: "/contact",
         permanent: true,
       },
-      {
-        source: "/career",
-        destination: "/about",
-        permanent: true,
-      },
-      {
-        source: "/career/",
-        destination: "/about",
-        permanent: true,
-      },
+
 
       // Solidity Shield / Scanner aliases
       {
