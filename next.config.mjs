@@ -84,6 +84,26 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/securecms/privacy-policy",
+        destination: "/privacy-policy",
+        permanent: true,
+      },
+      {
+        source: "/securecms/privacy-policy/",
+        destination: "/privacy-policy",
+        permanent: true,
+      },
+      {
+        source: "/securecms/terms-of-service",
+        destination: "/terms-of-service",
+        permanent: true,
+      },
+      {
+        source: "/securecms/terms-of-service/",
+        destination: "/terms-of-service",
+        permanent: true,
+      },
+      {
         source: "/compliance/dpdp",
         destination: "/dpdp-compliance-platform",
         permanent: true,
@@ -209,13 +229,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/careers",
-        destination: "/about",
+        source: "/career",
+        destination: "/careers",
         permanent: true,
       },
       {
-        source: "/careers/",
-        destination: "/about",
+        source: "/career/",
+        destination: "/careers",
         permanent: true,
       },
       {
@@ -265,16 +285,7 @@ const nextConfig = {
         destination: "/contact",
         permanent: true,
       },
-      {
-        source: "/career",
-        destination: "/about",
-        permanent: true,
-      },
-      {
-        source: "/career/",
-        destination: "/about",
-        permanent: true,
-      },
+
 
       // Solidity Shield / Scanner aliases
       {
@@ -415,7 +426,17 @@ const nextConfig = {
       },
       {
         source: "/blog/security-concerns-in-web3-and-securedapp",
-        destination: "/blog/security-concerns-in-web3-and-securedapp's-solution",
+        destination: "https://blog.securedapp.io/",
+        permanent: true,
+      },
+      {
+        source: "/blog/security-concerns-in-web3-and-securedapp's-solution",
+        destination: "https://blog.securedapp.io/",
+        permanent: true,
+      },
+      {
+        source: "/blog/blockchain_technology_v1",
+        destination: "https://blog.securedapp.io/blockchain-technology-has-reached-a-pivotal-moment-in-finance-and-security/",
         permanent: true,
       },
       {

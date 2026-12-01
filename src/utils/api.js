@@ -1,17 +1,32 @@
 import { toast } from "react-toastify";
 
-const apiUrl =
-  process.env.NEXT_PUBLIC_API_BASE ?? "https://139-59-5-56.nip.io:3443";
+const RAW_API_BASE = (
+  process.env.NEXT_PUBLIC_API_BASE ??
+  process.env.NEXT_PUBLIC_MAIN_API ??
+  ""
+).trim();
+
+export const API_BASE_URL = RAW_API_BASE.replace(/\/+$/, "");
+
+export function getApiBaseUrl() {
+  if (!API_BASE_URL) {
+    console.error("NEXT_PUBLIC_API_BASE (or NEXT_PUBLIC_MAIN_API) is not configured.");
+    throw new Error("NEXT_PUBLIC_API_BASE (or NEXT_PUBLIC_MAIN_API) is not configured.");
+  }
+  return API_BASE_URL;
+}
 
 export async function getBlogs() {
-  const response = await fetch(apiUrl + "/getBlogList");
+  const baseUrl = getApiBaseUrl();
+  const response = await fetch(baseUrl + "/getBlogList");
   let data = await response.json();
   data = data.filter((item) => item.status === 1);
   return data;
 }
 
 export const getAudits = async () => {
-  return await fetch(apiUrl + "/getAudits", {
+  const baseUrl = getApiBaseUrl();
+  return await fetch(baseUrl + "/getAudits", {
     method: "POST",
     headers: {
       "Content-type": "application/json",
@@ -25,3 +40,4 @@ export const getAudits = async () => {
       toast.error("Error fetching audits");
     });
 };
+

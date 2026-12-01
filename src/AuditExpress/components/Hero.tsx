@@ -9,6 +9,7 @@ import OtpVerificationPopup from "./OTPverification";
 import OTPverification from "./OTPverification";
 import OTPVerification from "./OTPverification";
 import { ClipLoader } from "react-spinners";
+import { getApiBaseUrl } from "../../utils/api";
 
 type Props = {};
 
@@ -496,9 +497,7 @@ const Hero = (props: Props) => {
 
       const startTime = performance.now();
 
-      const response = await fetch("https://139-59-5-56.nip.io:3443/analyzeAE", {
-        // const response = await fetch("http://localhost:8000/analyzeAE", {
-
+      const response = await fetch(`${getApiBaseUrl()}/analyzeAE`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

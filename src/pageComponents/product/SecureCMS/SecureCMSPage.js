@@ -471,7 +471,7 @@ function SecureCMSPage() {
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
             <Link
-              href="/securecms/privacy-policy"
+              href="/privacy-policy"
               className="p-8 rounded-2xl bg-white dark:bg-cardBackgroundDark border border-gray-200 dark:border-cardBorderColorDark hover:border-tertiary dark:hover:border-tertiary transition-all group flex flex-col justify-between"
             >
               <div>
@@ -496,7 +496,7 @@ function SecureCMSPage() {
             </Link>
 
             <Link
-              href="/securecms/terms-of-service"
+              href="/terms-of-service"
               className="p-8 rounded-2xl bg-white dark:bg-cardBackgroundDark border border-gray-200 dark:border-cardBorderColorDark hover:border-tertiary dark:hover:border-tertiary transition-all group flex flex-col justify-between"
             >
               <div>

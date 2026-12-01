@@ -175,25 +175,13 @@
 
 [[redirects]]
   from = "/career"
-  to = "/about"
+  to = "/careers"
   status = 301
   force = true
 
 [[redirects]]
   from = "/career/"
-  to = "/about"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/careers"
-  to = "/about"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/careers/"
-  to = "/about"
+  to = "/careers"
   status = 301
   force = true
 
@@ -210,13 +198,25 @@
   force = true
 
 [[redirects]]
-  from = "/privacy-policy/"
+  from = "/securecms/privacy-policy"
   to = "/privacy-policy"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/terms-of-service/"
+  from = "/securecms/privacy-policy/"
+  to = "/privacy-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/securecms/terms-of-service"
+  to = "/terms-of-service"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/securecms/terms-of-service/"
   to = "/terms-of-service"
   status = 301
   force = true
@@ -373,7 +373,19 @@
 
 [[redirects]]
   from = "/blog/security-concerns-in-web3-and-securedapp"
-  to = "/blog/security-concerns-in-web3-and-securedapp's-solution"
+  to = "https://blog.securedapp.io/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/security-concerns-in-web3-and-securedapp's-solution"
+  to = "https://blog.securedapp.io/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/blockchain_technology_v1"
+  to = "https://blog.securedapp.io/blockchain-technology-has-reached-a-pivotal-moment-in-finance-and-security/"
   status = 301
   force = true
 

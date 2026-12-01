@@ -121,7 +121,7 @@ export default function SecureCMSTermsOfService() {
             {/* Document Navigation Tabs */}
             <div className="inline-flex p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/80 border border-slate-300/60 dark:border-slate-700/60 text-xs font-medium">
               <Link
-                href="/securecms/privacy-policy"
+                href="/privacy-policy"
                 className="px-3.5 py-1.5 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 Privacy Policy

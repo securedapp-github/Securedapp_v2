@@ -1,5 +1,6 @@
 import axios from "axios";
 import ScanPage, { ScanDetails } from "../../AuditExpress/ScanIdPage";
+import { getApiBaseUrl } from "../../utils/api";
 
 export async function getServerSideProps({
   params,
@@ -15,7 +16,7 @@ export async function getServerSideProps({
 
   try {
     const response = await axios.post(
-      "https://139-59-5-56.nip.io:3443/getScanByIdAE",
+      `${getApiBaseUrl()}/getScanByIdAE`,
       { id: idNumber },
       { timeout: 10000 }
     );

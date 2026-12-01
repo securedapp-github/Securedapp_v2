@@ -30,10 +30,13 @@ for (const parameter of [
 
 for (const url of [
   "https://securedapp.io/dpdp-compliance-platform/hospitals",
-  "https://securedapp.io/careers",
+  "https://securedapp.io/securecms/privacy-policy",
+  "https://securedapp.io/securecms/terms-of-service",
 ]) {
   assert.doesNotMatch(sitemap, new RegExp(url.replaceAll(".", "\\.")), `sitemap contains ${url}`);
 }
+
+assert.match(sitemap, /https:\/\/securedapp\.io\/careers/, "sitemap must contain https://securedapp.io/careers");
 
 for (const category of ["blockchain", "finance", "legal", "token", "web3"]) {
   assert.doesNotMatch(sitemap, new RegExp(`https://(?:blog\\.)?securedapp\\.io/(?:blog/)?category/${category}`));
@@ -47,7 +50,7 @@ assert.match(nextConfig, /source: "\/blog\/category\/:path\*"[\s\S]*blog\.secure
 assert.match(blogPage, /export async function getServerSideProps/);
 assert.doesNotMatch(blogPage, /export async function getStaticProps/);
 assert.match(blogPage, /destination: `https:\/\/blog\.securedapp\.io\//);
-assert.match(netlify, /from = "\/careers"[\s\S]*to = "\/about"/);
+assert.match(netlify, /from = "\/career"[\s\S]*to = "\/careers"/);
 assert.match(redirects, /\/blog\/category\/\*\s+https:\/\/blog\.securedapp\.io\/category\/:splat/);
 assert.doesNotMatch(netlify, /from = "https:\/\/blog\.securedapp\.io\/\*"/);
 
@@ -86,11 +89,49 @@ assert.deepEqual(
   "sitemap lists URLs that are permanently redirected"
 );
 
+// Absence of self-loops: /privacy-policy/ and /terms-of-service/ must not self-loop to same path
+for (const path of ["/privacy-policy", "/terms-of-service"]) {
+  assert.doesNotMatch(
+    netlify,
+    new RegExp(`from = "${path}/"\\s*\\n\\s*to = "${path}"`),
+    `netlify.toml must not have ${path}/ self-loop`
+  );
+  assert.doesNotMatch(
+    redirects,
+    new RegExp(`^${path}/\\s+${path}(?:\\s|$)`, "m"),
+    `_redirects must not have ${path}/ self-loop`
+  );
+}
+
+// /securecms/ legal redirects to canonical /privacy-policy and /terms-of-service
+for (const [source, destination] of [
+  ["/securecms/privacy-policy", "/privacy-policy"],
+  ["/securecms/privacy-policy/", "/privacy-policy"],
+  ["/securecms/terms-of-service", "/terms-of-service"],
+  ["/securecms/terms-of-service/", "/terms-of-service"],
+]) {
+  assert.match(
+    nextConfig,
+    new RegExp(`source:\\s*["']${source}["'][\\s\\S]*?destination:\\s*["']${destination}["']`),
+    `next.config.mjs missing redirect for ${source}`
+  );
+  assert.match(
+    netlify,
+    new RegExp(`from = "${source}"[\\s\\S]*?to = "${destination}"`),
+    `netlify.toml missing redirect for ${source}`
+  );
+  assert.match(
+    redirects,
+    new RegExp(`${source.replaceAll("/", "\\/")}\\s+${destination.replaceAll("/", "\\/")}\\s+301!`),
+    `_redirects missing redirect for ${source}`
+  );
+}
+
 // Trailing-slash variants must collapse in one hop at the edge.
 for (const source of [
   "/dpdp-compliance-platform/hospitals/",
-  "/privacy-policy/",
-  "/terms-of-service/",
+  "/securecms/privacy-policy/",
+  "/securecms/terms-of-service/",
 ]) {
   assert.ok(redirects.includes(`${source}`), `_redirects missing ${source}`);
   assert.ok(
@@ -98,6 +139,25 @@ for (const source of [
     `netlify.toml missing ${source}`
   );
 }
+
+// Footer and component links must point to canonical legal URLs, not /securecms/
+for (const file of [
+  "src/components/footer/footer.js",
+  "src/pageComponents/product/SecureCMS/SecureCMSPage.js",
+  "src/pageComponents/legal/SecureCMSPrivacyPolicy.js",
+  "src/pageComponents/legal/SecureCMSTermsOfService.js",
+]) {
+  assert.doesNotMatch(
+    read(file),
+    /\/securecms\/(?:privacy-policy|terms-of-service)/,
+    `${file} contains un-canonicalized /securecms/ legal links`
+  );
+}
+
+// Verify deleted page routes and restored careers route
+assert.ok(fs.existsSync("src/pages/careers.js"), "src/pages/careers.js must exist");
+assert.ok(!fs.existsSync("src/pages/securecms/privacy-policy.js"), "src/pages/securecms/privacy-policy.js must be deleted");
+assert.ok(!fs.existsSync("src/pages/securecms/terms-of-service.js"), "src/pages/securecms/terms-of-service.js must be deleted");
 
 for (const file of [
   "src/components/navbar/navItems.js",
@@ -153,6 +213,14 @@ for (const rule of [
 assert.match(nextConfig, /source:\s*["']\/blog\/smartcontracts-in-the-music-industry["']/);
 assert.match(netlify, /from = "\/blog\/smartcontracts-in-the-music-industry"/);
 assert.match(redirects, /\/blog\/smartcontracts-in-the-music-industry\s+https:\/\/blog\.securedapp\.io/);
+
+assert.match(nextConfig, /source:\s*["']\/blog\/security-concerns-in-web3-and-securedapp["'][\s\S]*?destination:\s*["']https:\/\/blog\.securedapp\.io\/["']/);
+assert.match(netlify, /from = "\/blog\/security-concerns-in-web3-and-securedapp"[\s\S]*?to = "https:\/\/blog\.securedapp\.io\/"/);
+assert.match(redirects, /\/blog\/security-concerns-in-web3-and-securedapp\s+https:\/\/blog\.securedapp\.io\/\s+301!/);
+
+assert.match(nextConfig, /source:\s*["']\/blog\/blockchain_technology_v1["'][\s\S]*?destination:\s*["']https:\/\/blog\.securedapp\.io\/blockchain-technology-has-reached-a-pivotal-moment-in-finance-and-security\/["']/);
+assert.match(netlify, /from = "\/blog\/blockchain_technology_v1"[\s\S]*?to = "https:\/\/blog\.securedapp\.io\/blockchain-technology-has-reached-a-pivotal-moment-in-finance-and-security\/"/);
+assert.match(redirects, /\/blog\/blockchain_technology_v1\s+https:\/\/blog\.securedapp\.io\/blockchain-technology-has-reached-a-pivotal-moment-in-finance-and-security\/\s+301!/);
 
 // No non-https LinkedIn links in blog data
 assert.doesNotMatch(read("src/pageComponents/blog/blog-data.js"), /http:\/\/(?:www\.)?linkedin\.com/);

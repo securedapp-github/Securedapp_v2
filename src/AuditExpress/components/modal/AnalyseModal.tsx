@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { getApiBaseUrl } from '../../../utils/api';
 import { Doughnut } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -30,7 +31,7 @@ const AnalyseModal: React.FC<ModalProps> = ({ isOpen, onClose, scanId }) => {
         setLoading(true);
         setError(null);
         try {
-          const baseUrl = process.env.NEXT_PUBLIC_API_BASE || 'https://139-59-5-56.nip.io:3443';
+          const baseUrl = getApiBaseUrl();
           const response = await axios.post(`${baseUrl}/getScanByIdAE`, {
             id: scanId,
           });
