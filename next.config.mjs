@@ -30,6 +30,7 @@ const nextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "securedapp.io" },
       { protocol: "https", hostname: "securedapp-v2.vercel.app" },
+      { protocol: "https", hostname: "i.ibb.co" },
     ],
   },
   compiler: {

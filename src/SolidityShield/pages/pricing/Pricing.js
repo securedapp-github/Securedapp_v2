@@ -264,11 +264,7 @@ const Pricing = () => {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const logged = !!(
-        localStorage.getItem("UserJwtToken") ||
-        localStorage.getItem("UserEmail") ||
-        user?.email
-      );
+      const logged = !!localStorage.getItem("UserJwtToken");
       setIsLoggedIn(logged);
     }
   }, [user, navigate.asPath]);
@@ -321,12 +317,16 @@ const Pricing = () => {
     }
   }, [navigate.query, navigate.asPath]);
 
+  useEffect(() => {
+    if (isLoggedIn && fromHome) {
+      navigate.replace("/solidity-shield-scan/pricing");
+    }
+  }, [isLoggedIn, fromHome, navigate]);
+
   const handlePlanAction = (planId) => {
     const userJwt =
       typeof window !== "undefined" ? localStorage.getItem("UserJwtToken") : null;
-    const userMail =
-      typeof window !== "undefined" ? localStorage.getItem("UserEmail") : null;
-    const isAuthed = !!(userJwt || userMail || user?.email || isLoggedIn);
+    const isAuthed = !!userJwt;
 
     if (!isAuthed) {
       if (typeof window !== "undefined") {
