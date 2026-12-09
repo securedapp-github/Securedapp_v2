@@ -159,8 +159,12 @@ const AuditsPage = () => {
         }}
         className="audit-card"
         onClick={() => {
-          fetch(data.id);
-          navigate.push(`/audits?id=${data.id}`);
+          if (data.report) {
+            window.open(data.report, "_blank", "noopener,noreferrer");
+          } else {
+            fetch(data.id);
+            navigate.push(`/audits?id=${data.id}`);
+          }
         }}
       >
         <div>
