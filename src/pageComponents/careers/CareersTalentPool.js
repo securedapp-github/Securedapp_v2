@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Copy, Check, MessageCircle, Sparkles, Send } from "lucide-react";
+import { Copy, Check, MessageCircle, Send } from "lucide-react";
 import { toast } from "react-toastify";
 import { careersConfig } from "../../data/careersData";
+import { Reveal } from "../../components/common/ScrollMotion";
 
 const CareersTalentPool = () => {
   const [copied, setCopied] = useState(false);
@@ -22,68 +23,71 @@ const CareersTalentPool = () => {
   )}`;
 
   return (
-    <section id="talent-pool" className="py-20 relative border-b border-cardBorderColorLight dark:border-cardBorderColorDark">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-[#12D576]/[0.08] via-white to-[#00d2ff]/[0.08] dark:from-[#031B34] dark:via-[#001938] dark:to-[#021327] border border-cardBorderColorLight dark:border-cardBorderColorDark shadow-xl shadow-tertiary/5 dark:shadow-2xl relative overflow-hidden transition-colors duration-300">
-          {/* Background decorative cyber glows */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#12D576]/10 dark:bg-[#12D576]/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#00d2ff]/10 dark:bg-[#00d2ff]/15 rounded-full blur-3xl pointer-events-none" />
+    <section
+      id="talent-pool"
+      className="py-16 sm:py-20 border-b border-gray-200 dark:border-white/10"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl bg-secondary dark:bg-white/5 border border-white/10 px-6 py-12 sm:px-12 sm:py-16 text-center text-white">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,213,118,0.15),transparent_50%)]"
+            />
+            <div className="relative max-w-2xl mx-auto space-y-5">
+              <p className="text-sm font-medium text-tertiary font-nunitoSans">
+                General talent pipeline
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-bold font-outfit tracking-tight">
+                Don&apos;t See the Exact Match for{" "}
+                <span className="text-tertiary">Your Background?</span>
+              </h2>
+              <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-nunitoSans">
+                We never let rigid job descriptions stand in the way of exceptional people. If you
+                are passionate about cybersecurity, software engineering, crypto growth, or
+                research, send us your portfolio and tell us what you want to build.
+              </p>
 
-          <div className="relative z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12D576]/10 dark:bg-[#12D576]/15 border border-[#12D576]/25 text-[#0f9f59] dark:text-[#00ff88] text-xs font-bold uppercase tracking-wider mb-5 font-outfit">
-              <Sparkles className="w-3.5 h-3.5 text-[#12D576] dark:text-[#00ff88]" />
-              <span>General Talent Pipeline</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-4xl font-extrabold font-outfit leading-tight mb-4 text-secondary dark:text-primary">
-              Don&apos;t See the Exact Match for Your Background?
-            </h2>
-
-            <p className="text-slate-600 dark:text-[#a0a5b1] text-sm sm:text-base leading-relaxed mb-8 font-nunitoSans">
-              We never let rigid job descriptions stand in the way of exceptional people. If you are passionate about cybersecurity, software engineering, crypto growth, or research, send us your portfolio and let us know what you want to build.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={talentPoolMailto}
-                className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#12D576] via-[#00ff88] to-[#00d2ff] hover:opacity-95 text-secondary font-bold text-sm sm:text-base flex items-center gap-2 shadow-lg shadow-tertiary/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 font-nunitoSans cursor-pointer"
-              >
-                <Send className="w-4 h-4" />
-                <span>Submit Spontaneous Application</span>
-              </a>
-
-              <a
-                href={`https://wa.me/${careersConfig.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                  "Hi SecureDApp team, I want to introduce myself for future opportunities."
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-3.5 rounded-xl bg-cardBackgroundLight dark:bg-cardBackgroundDark hover:bg-[#D2E6FF4D] dark:hover:bg-[#FFFFFF26] border border-cardBorderColorLight dark:border-cardBorderColorDark text-secondary dark:text-primary font-semibold text-sm sm:text-base flex items-center gap-2 transition-all shadow-sm backdrop-blur-md font-nunitoSans cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4 text-[#12D576] dark:text-[#00ff88]" />
-                <span>Chat on WhatsApp</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="px-4 py-3.5 rounded-xl bg-cardBackgroundLight dark:bg-cardBackgroundDark hover:bg-[#D2E6FF4D] dark:hover:bg-[#FFFFFF26] border border-cardBorderColorLight dark:border-cardBorderColorDark text-secondary dark:text-primary text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all shadow-sm backdrop-blur-md font-nunitoSans cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-4 h-4 text-[#12D576] dark:text-[#00ff88]" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-slate-500 dark:text-[#a0a5b1]" />
-                    <span>Copy {careersConfig.applicationEmail}</span>
-                  </>
-                )}
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
+                <a
+                  href={talentPoolMailto}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-tertiary hover:opacity-95 text-secondary font-semibold font-poppins text-sm shadow-sm transition-[filter,transform] duration-200 active:scale-[0.98]"
+                >
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                  <span>Submit Spontaneous Application</span>
+                </a>
+                <a
+                  href={`https://wa.me/${careersConfig.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                    "Hi SecureDApp team, I want to introduce myself for future opportunities."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/25 hover:border-tertiary text-white font-semibold font-poppins text-sm transition-colors duration-200"
+                >
+                  <MessageCircle className="w-4 h-4 text-tertiary" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/20 hover:border-tertiary text-slate-200 hover:text-white font-medium font-poppins text-sm transition-colors duration-200"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-tertiary" aria-hidden="true" />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      <span>Copy {careersConfig.applicationEmail}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
