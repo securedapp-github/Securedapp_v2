@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Shield,
   Terminal,
@@ -9,132 +10,154 @@ import {
   Globe,
   Coins,
   Award,
-  Sparkles,
+  Compass,
   HeartPulse,
   Laptop,
   CheckCircle2,
 } from "lucide-react";
 import { cultureValues, perksAndBenefits } from "../../data/careersData";
+import { Reveal } from "../../components/common/ScrollMotion";
 
 const cultureIconMap = {
   ShieldAlert: Shield,
   Binary: Terminal,
-  Zap: Zap,
-  GraduationCap: GraduationCap,
+  Zap,
+  GraduationCap,
 };
 
 const perkIconMap = {
-  Globe: Globe,
-  Coins: Coins,
-  Award: Award,
-  Sparkles: Sparkles,
-  HeartPulse: HeartPulse,
-  Laptop: Laptop,
+  Globe,
+  Coins,
+  Award,
+  Compass,
+  HeartPulse,
+  Laptop,
 };
 
 const CareersCulturePerks = () => {
-  const [activeTab, setActiveTab] = useState("perks"); // "perks" or "culture"
+  const [activeTab, setActiveTab] = useState("perks");
 
   return (
-    <section id="culture-and-values" className="py-20 bg-white/40 dark:bg-[#021327]/60 relative border-b border-cardBorderColorLight dark:border-cardBorderColorDark">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12D576]/10 border border-[#12D576]/25 text-[#0f9f59] dark:text-[#00ff88] text-xs font-semibold tracking-wide uppercase mb-3 font-outfit">
+    <section
+      id="culture-and-values"
+      className="py-16 sm:py-20 bg-gray-50/70 dark:bg-white/[0.02] border-b border-gray-200 dark:border-white/10"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="text-center max-w-3xl mx-auto mb-10">
+          <p className="text-sm font-medium text-emerald-700 dark:text-tertiary font-nunitoSans mb-2">
             Why SecureDApp
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-outfit text-secondary dark:text-primary">
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-semibold font-outfit text-secondary dark:text-white tracking-tight">
             High-Impact Missions, Pure Meritocracy
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-[#a0a5b1] font-nunitoSans leading-relaxed">
-            We operate at the intersection of high-stakes blockchain security and decentralized autonomy. Explore how our team works and what you gain as an intern.
+          <p className="mt-3 text-sm sm:text-base text-labelGray dark:text-gray-300 font-nunitoSans leading-relaxed">
+            We operate at the intersection of high-stakes blockchain security and decentralized
+            autonomy. Explore how our team works and what you gain as an intern.
           </p>
 
-          {/* Interactive Tab Switcher */}
-          <div className="mt-8 inline-flex p-1.5 rounded-2xl bg-cardBackgroundLight dark:bg-cardBackgroundDark border border-cardBorderColorLight dark:border-cardBorderColorDark shadow-sm font-nunitoSans">
+          <div
+            role="tablist"
+            aria-label="Perks and Culture"
+            className="mt-8 inline-flex p-1 rounded-full bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === "perks"}
               onClick={() => setActiveTab("perks")}
-              className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[44px] cursor-pointer px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold font-poppins transition-colors duration-200 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary ${
                 activeTab === "perks"
-                  ? "bg-tertiary text-secondary shadow-md shadow-tertiary/20 font-bold"
-                  : "text-slate-600 dark:text-[#a0a5b1] hover:text-secondary dark:hover:text-primary"
+                  ? "bg-tertiary text-secondary shadow-sm"
+                  : "text-labelGray dark:text-gray-300 hover:text-secondary dark:hover:text-white"
               }`}
             >
-              <Award className="w-4 h-4" />
-              <span>Internship Perks & Benefits (6)</span>
+              <Award className="w-4 h-4" aria-hidden="true" />
+              <span>Perks &amp; Benefits (6)</span>
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === "culture"}
               onClick={() => setActiveTab("culture")}
-              className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
+              className={`min-h-[44px] cursor-pointer px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold font-poppins transition-colors duration-200 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary ${
                 activeTab === "culture"
-                  ? "bg-tertiary text-secondary shadow-md shadow-tertiary/20 font-bold"
-                  : "text-slate-600 dark:text-[#a0a5b1] hover:text-secondary dark:hover:text-primary"
+                  ? "bg-tertiary text-secondary shadow-sm"
+                  : "text-labelGray dark:text-gray-300 hover:text-secondary dark:hover:text-white"
               }`}
             >
-              <Shield className="w-4 h-4" />
-              <span>Our DNA & Values (4)</span>
+              <Shield className="w-4 h-4" aria-hidden="true" />
+              <span>Our DNA &amp; Values (4)</span>
             </button>
           </div>
-        </div>
+        </Reveal>
 
-        {/* Dynamic Content Grid */}
-        {activeTab === "culture" ? (
-          /* Culture Values Grid */
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-drawer">
-            {cultureValues.map((val) => {
-              const IconComponent = cultureIconMap[val.icon] || Shield;
-              return (
-                <div
-                  key={val.id}
-                  className="group p-8 rounded-2xl pro-glass-card relative overflow-hidden"
-                >
-                  <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#12D576]/5 rounded-full blur-2xl group-hover:bg-[#12D576]/15 transition-colors" />
-                  <div className="w-12 h-12 rounded-xl bg-[#12D576]/10 border border-[#12D576]/25 flex items-center justify-center text-[#12D576] dark:text-[#00ff88] mb-6 group-hover:scale-110 transition-transform">
-                    <IconComponent className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold font-outfit text-secondary dark:text-primary mb-3">
-                    {val.title}
-                  </h3>
-                  <p className="text-slate-600 dark:text-[#a0a5b1] text-sm sm:text-base leading-relaxed font-nunitoSans">
-                    {val.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-          /* Perks & Benefits Grid */
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-drawer">
-            {perksAndBenefits.map((perk, idx) => {
-              const IconComponent = perkIconMap[perk.icon] || Sparkles;
-              return (
-                <div
-                  key={idx}
-                  className="group p-6 sm:p-7 rounded-2xl pro-glass-card relative overflow-hidden flex flex-col justify-between"
-                >
-                  <div className="absolute -top-10 -right-10 w-28 h-28 bg-[#00d2ff]/5 rounded-full blur-xl group-hover:bg-[#12D576]/15 transition-colors" />
-                  <div>
-                    <div className="w-11 h-11 rounded-xl bg-[#12D576]/10 dark:bg-[#12D576]/15 border border-[#12D576]/25 flex items-center justify-center text-[#12D576] dark:text-[#00ff88] mb-5 group-hover:scale-110 transition-transform">
-                      <IconComponent className="w-5 h-5" />
+        <AnimatePresence mode="wait">
+          {activeTab === "culture" ? (
+            <motion.div
+              key="culture"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto"
+            >
+              {cultureValues.map((val) => {
+                const IconComponent = cultureIconMap[val.icon] || Shield;
+                return (
+                  <div
+                    key={val.id}
+                    className="p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:border-tertiary/50 backdrop-blur-md transition-colors duration-200"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-tertiary/15 flex items-center justify-center text-emerald-700 dark:text-tertiary mb-5">
+                      <IconComponent className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <h3 className="text-lg font-bold font-outfit text-secondary dark:text-primary mb-2">
-                      {perk.title}
+                    <h3 className="text-xl font-semibold font-outfit text-secondary dark:text-white mb-2">
+                      {val.title}
                     </h3>
-                    <p className="text-slate-600 dark:text-[#a0a5b1] text-sm leading-relaxed font-nunitoSans">
-                      {perk.desc}
+                    <p className="text-sm sm:text-base text-labelGray dark:text-gray-300 leading-relaxed font-nunitoSans">
+                      {val.desc}
                     </p>
                   </div>
-                  <div className="mt-5 pt-4 border-t border-cardBorderColorLight dark:border-cardBorderColorDark flex items-center gap-1.5 text-xs font-semibold text-[#0f9f59] dark:text-[#00ff88] font-nunitoSans">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Included for all 3 roles</span>
+                );
+              })}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="perks"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {perksAndBenefits.map((perk) => {
+                const IconComponent = perkIconMap[perk.icon] || Compass;
+                return (
+                  <div
+                    key={perk.title}
+                    className="p-6 rounded-2xl bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:border-tertiary/50 backdrop-blur-md flex flex-col justify-between transition-colors duration-200"
+                  >
+                    <div>
+                      <div className="w-12 h-12 rounded-xl bg-tertiary/15 flex items-center justify-center text-emerald-700 dark:text-tertiary mb-5">
+                        <IconComponent className="w-5 h-5" aria-hidden="true" />
+                      </div>
+                      <h3 className="text-lg font-semibold font-outfit text-secondary dark:text-white mb-2">
+                        {perk.title}
+                      </h3>
+                      <p className="text-sm text-labelGray dark:text-gray-300 leading-relaxed font-nunitoSans">
+                        {perk.desc}
+                      </p>
+                    </div>
+                    <div className="mt-5 pt-4 border-t border-gray-200 dark:border-white/10 flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-tertiary font-poppins">
+                      <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Included for all 3 roles</span>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+                );
+              })}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

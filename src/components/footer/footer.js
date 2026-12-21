@@ -109,8 +109,8 @@ const navigationItems = [
         to: "/media",
       },
       {
-        name: "Career",
-        to: "/about",
+        name: "Careers",
+        to: "/careers",
       },
       {
         name: "Contact Us",
