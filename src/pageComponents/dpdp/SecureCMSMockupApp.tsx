@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { TimelineDemo } from './demo';
+import { TimelineDemo } from './DpdpTimelineSection';
 import { NetworkBackground } from './ui/network-background';
 import { SmoothScrollCTA } from './ui/smooth-scroll';
 import NeonBorder from './ui/neon-border';
