@@ -37,6 +37,8 @@ export const navItems = [
         children: [
           { name: "Web3 Security", to: "/web3-security" },
           { name: "Blockchain Forensic", to: "/blockchain-intelligence-and-forensic-platform" },
+          { name: "PQC Migration as a Service", to: "/pqc-migration-as-a-service" },
+          { name: "Encryption as a Service", to: "/encryption-as-a-service" },
         ],
       },
       {
