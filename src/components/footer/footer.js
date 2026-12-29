@@ -84,6 +84,14 @@ const navigationItems = [
         to: "/web3-security",
       },
       {
+        name: "PQC Migration as a Service",
+        to: "/pqc-migration-as-a-service",
+      },
+      {
+        name: "Encryption as a Service",
+        to: "/encryption-as-a-service",
+      },
+      {
         name: "Regulatory Solutions",
         to: "/crypto-aml-compliance-platform",
       },
@@ -109,8 +117,8 @@ const navigationItems = [
         to: "/media",
       },
       {
-        name: "Career",
-        to: "/about",
+        name: "Careers",
+        to: "/careers",
       },
       {
         name: "Contact Us",

@@ -12,6 +12,7 @@ export const careersConfig = {
   whatsappMessage: "Hi SecureDApp Careers Team, I would like to inquire about the open internship positions.",
   companyName: "SecureDApp",
   headquarters: "Bengaluru, India (Hybrid Team)",
+  validThrough: "2027-06-30T23:59:59Z",
   heroBadge: "We're Hiring: 6 Hybrid Openings across Marketing, Sales & Engineering",
   heroTitle: "Build the Future of Web3 & Blockchain Security",
   heroSubtitle:
@@ -68,7 +69,7 @@ export const perksAndBenefits = [
     desc: "Extra rewards on high-impact deliverables, qualified partnership deals, and successful production deployments.",
   },
   {
-    icon: "Sparkles",
+    icon: "Compass",
     title: "Direct Mentorship from Web3 Leads",
     desc: "Learn directly from experienced smart contract auditors, full-stack architects, and Web3 growth practitioners.",
   },

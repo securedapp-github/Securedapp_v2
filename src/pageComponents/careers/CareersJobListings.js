@@ -1,89 +1,42 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Search,
-  Briefcase,
   MapPin,
   Clock,
   ChevronDown,
-  ChevronUp,
   Mail,
-  Phone,
-  Copy,
   Check,
-  ExternalLink,
   MessageCircle,
-  Filter,
-  Sparkles,
-  Award,
   Share2,
-  TrendingUp,
-  Code2,
   CheckCircle2,
-  Compass,
+  Users,
+  X,
 } from "lucide-react";
 import { toast } from "react-toastify";
 import { initialJobs, careersConfig } from "../../data/careersData";
-
-const quickSkills = [
-  "React / Next.js",
-  "Python",
-  "Canva",
-  "Cold Outreach",
-  "DSA",
-  "Social Media",
-  "REST APIs",
-  "CRM",
-];
-
-const departmentTheme = {
-  Marketing: {
-    badgeBg: "bg-[#00d2ff]/10 text-[#0088cc] dark:text-[#00d2ff] border-[#00d2ff]/30",
-    glowBorder: "group-hover:border-[#00d2ff]/40",
-    accentIcon: Sparkles,
-  },
-  "Sales & BD": {
-    badgeBg: "bg-[#12D576]/10 text-[#0f9f59] dark:text-tertiary border-tertiary/30",
-    glowBorder: "group-hover:border-tertiary/40",
-    accentIcon: TrendingUp,
-  },
-  Engineering: {
-    badgeBg: "bg-[#8B5CF6]/10 text-[#7C3AED] dark:text-[#DDD6FE] border-[#8B5CF6]/30",
-    glowBorder: "group-hover:border-[#8B5CF6]/40",
-    accentIcon: Code2,
-  },
-};
+import { Reveal } from "../../components/common/ScrollMotion";
 
 const CareersJobListings = () => {
   const [selectedDept, setSelectedDept] = useState("All");
-  const [selectedLocation, setSelectedLocation] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedJobId, setExpandedJobId] = useState(initialJobs[0]?.id || null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedJobId, setCopiedJobId] = useState(null);
 
-  // Derive department list with count
   const departments = useMemo(() => {
     const counts = { All: initialJobs.length };
     initialJobs.forEach((job) => {
       counts[job.department] = (counts[job.department] || 0) + 1;
     });
-    return Object.keys(counts).map((dept) => ({
-      name: dept,
-      count: counts[dept],
-    }));
+    return Object.keys(counts).map((dept) => ({ name: dept, count: counts[dept] }));
   }, []);
 
-  // Filter jobs based on selected filters and search query
   const filteredJobs = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
     return initialJobs.filter((job) => {
       const matchDept = selectedDept === "All" || job.department === selectedDept;
-      const matchLoc =
-        selectedLocation === "All" ||
-        job.location.toLowerCase().includes(selectedLocation.toLowerCase());
-      
-      const query = searchQuery.trim().toLowerCase();
       const matchSearch =
         !query ||
         job.title.toLowerCase().includes(query) ||
@@ -91,26 +44,18 @@ const CareersJobListings = () => {
         job.shortSummary.toLowerCase().includes(query) ||
         job.requirements.some((req) => req.toLowerCase().includes(query)) ||
         (job.niceToHave && job.niceToHave.some((nth) => nth.toLowerCase().includes(query)));
-
-      return matchDept && matchLoc && matchSearch;
+      return matchDept && matchSearch;
     });
-  }, [selectedDept, selectedLocation, searchQuery]);
+  }, [selectedDept, searchQuery]);
 
   const toggleJob = (id) => {
     setExpandedJobId((prev) => (prev === id ? null : id));
   };
 
-  const handleCopyEmail = (e) => {
-    e.stopPropagation();
-    navigator.clipboard.writeText(careersConfig.applicationEmail);
-    setCopiedEmail(true);
-    toast.success(`Copied ${careersConfig.applicationEmail} to clipboard!`);
-    setTimeout(() => setCopiedEmail(false), 2500);
-  };
-
   const handleShareRole = (e, job) => {
     e.stopPropagation();
-    const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/careers#${job.slug}` : "";
+    const shareUrl =
+      typeof window !== "undefined" ? `${window.location.origin}/careers#${job.slug}` : "";
     if (navigator.clipboard && shareUrl) {
       navigator.clipboard.writeText(shareUrl);
       setCopiedJobId(job.id);
@@ -151,408 +96,284 @@ Best regards,
     )}`;
   };
 
-  const clearFilters = () => {
-    setSelectedDept("All");
-    setSelectedLocation("All");
-    setSearchQuery("");
-  };
-
   return (
-    <section id="open-roles" className="py-20 relative border-b border-cardBorderColorLight dark:border-cardBorderColorDark">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12D576]/10 border border-[#12D576]/25 text-[#0f9f59] dark:text-[#00ff88] text-xs font-semibold tracking-wide uppercase mb-3 font-outfit">
-            Active Openings
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-outfit text-secondary dark:text-primary">
+    <section
+      id="open-roles"
+      className="py-16 sm:py-20 bg-gray-50/70 dark:bg-white/[0.02] border-b border-gray-200 dark:border-white/10"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="text-center max-w-2xl mx-auto mb-10">
+          <p className="text-sm font-medium text-emerald-700 dark:text-tertiary font-nunitoSans mb-2">
+            Active openings
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-semibold font-outfit text-secondary dark:text-white tracking-tight">
             Explore Open Tracks
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-[#a0a5b1] font-nunitoSans leading-relaxed">
-            Choose your track below. Each position is hybrid with 2 available openings and a performance-based stipend.
+          <p className="mt-3 text-sm sm:text-base text-labelGray dark:text-gray-300 font-nunitoSans leading-relaxed">
+            Each track is hybrid with 2 available openings and a performance-based stipend.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Filter & Search Bar Controls */}
-        <div className="mb-10 p-5 sm:p-7 rounded-3xl pro-glass-card shadow-lg">
-          {/* Search Input */}
-          <div className="relative mb-5">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#12D576]" />
+        {/* Compact Filter Bar */}
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
+            {departments.map((dept) => {
+              const active = selectedDept === dept.name;
+              return (
+                <button
+                  key={dept.name}
+                  type="button"
+                  onClick={() => setSelectedDept(dept.name)}
+                  className={`min-h-[40px] cursor-pointer px-4 py-2 rounded-full text-xs sm:text-sm font-semibold font-poppins transition-colors duration-200 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary ${
+                    active
+                      ? "bg-tertiary border-tertiary text-secondary shadow-sm"
+                      : "bg-white/80 dark:bg-white/5 border-gray-200 dark:border-white/10 text-labelGray dark:text-gray-300 hover:border-tertiary/60 hover:text-secondary dark:hover:text-white"
+                  }`}
+                >
+                  {dept.name} ({dept.count})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full sm:w-72">
+            <Search
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-labelGray dark:text-gray-400"
+              aria-hidden="true"
+            />
             <input
               type="text"
-              placeholder="Search by role title, keyword, or skill (e.g. Next.js, Python, Canva, Cold Outreach)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-20 py-3.5 rounded-2xl bg-white dark:bg-[#001938]/80 border border-cardBorderColorLight dark:border-cardBorderColorDark text-secondary dark:text-primary placeholder-slate-400 dark:placeholder-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#12D576]/40 focus:border-[#12D576] shadow-inner transition-all font-nunitoSans"
+              placeholder="Search role or skill..."
+              aria-label="Search roles or skills"
+              className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-sm text-secondary dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-tertiary focus:ring-2 focus:ring-tertiary/20 transition"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs px-2.5 py-1 rounded-lg bg-cardBackgroundLight dark:bg-cardBackgroundDark text-secondary dark:text-primary hover:opacity-80 font-semibold transition-colors cursor-pointer font-nunitoSans"
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-secondary dark:hover:text-white"
               >
-                Clear
+                <X className="w-4 h-4" />
               </button>
             )}
           </div>
+        </div>
 
-          {/* Quick Skill Tags */}
-          <div className="flex flex-wrap items-center gap-2 mb-6 pb-5 border-b border-cardBorderColorLight dark:border-cardBorderColorDark">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1 font-outfit">
-              Popular Tags:
-            </span>
-            {quickSkills.map((skill) => (
+        {/* Job Cards */}
+        <div className="space-y-4">
+          {filteredJobs.length === 0 ? (
+            <div className="p-10 text-center rounded-2xl bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10">
+              <p className="text-sm sm:text-base text-labelGray dark:text-gray-300 mb-4">
+                No roles matched your filter.
+              </p>
               <button
-                key={skill}
                 type="button"
-                onClick={() => setSearchQuery(skill)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer font-nunitoSans ${
-                  searchQuery.toLowerCase() === skill.toLowerCase()
-                    ? "bg-tertiary text-secondary font-bold shadow-xs"
-                    : "bg-cardBackgroundLight dark:bg-cardBackgroundDark border border-cardBorderColorLight dark:border-cardBorderColorDark text-slate-600 dark:text-[#a0a5b1] hover:text-secondary dark:hover:text-primary"
-                }`}
+                onClick={() => {
+                  setSelectedDept("All");
+                  setSearchQuery("");
+                }}
+                className="px-5 py-2 rounded-full bg-tertiary text-secondary text-sm font-semibold font-poppins"
               >
-                {skill}
+                Reset Filters
               </button>
-            ))}
-          </div>
-
-          {/* Department Pills and Workplace Mode Filters */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            {/* Department tabs */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mr-1 hidden sm:inline-block font-outfit">
-                Department:
-              </span>
-              {departments.map((dept) => (
-                <button
-                  key={dept.name}
-                  type="button"
-                  onClick={() => setSelectedDept(dept.name)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer font-nunitoSans ${
-                    selectedDept === dept.name
-                      ? "bg-tertiary text-secondary shadow-md shadow-tertiary/20"
-                      : "bg-cardBackgroundLight dark:bg-cardBackgroundDark border border-cardBorderColorLight dark:border-cardBorderColorDark text-slate-600 dark:text-[#a0a5b1] hover:text-secondary dark:hover:text-primary"
-                  }`}
-                >
-                  {dept.name} ({dept.count})
-                </button>
-              ))}
             </div>
-
-            {/* Workplace mode buttons */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mr-1 hidden sm:inline-block font-outfit">
-                Mode:
-              </span>
-              {["All", "Hybrid"].map((loc) => (
-                <button
-                  key={loc}
-                  type="button"
-                  onClick={() => setSelectedLocation(loc)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer font-nunitoSans ${
-                    selectedLocation === loc
-                      ? "bg-secondary dark:bg-primary text-primary dark:text-secondary shadow-xs font-bold"
-                      : "bg-cardBackgroundLight dark:bg-cardBackgroundDark border border-cardBorderColorLight dark:border-cardBorderColorDark text-slate-600 dark:text-[#a0a5b1] hover:text-secondary dark:hover:text-primary"
-                  }`}
-                >
-                  {loc}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Listings Count & Clear indicator */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 px-1">
-          <p className="text-sm font-medium text-slate-500 dark:text-[#a0a5b1] font-nunitoSans">
-            Showing <span className="font-bold text-secondary dark:text-primary font-outfit">{filteredJobs.length}</span>{" "}
-            {filteredJobs.length === 1 ? "track" : "tracks"}{" "}
-            <span className="text-[#0f9f59] dark:text-[#00ff88] font-semibold">• 2 Openings available per track (6 Total Positions)</span>
-          </p>
-          {(selectedDept !== "All" || selectedLocation !== "All" || searchQuery) && (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="text-xs font-bold text-[#0f9f59] dark:text-[#00ff88] hover:underline self-start sm:self-auto cursor-pointer font-nunitoSans"
-            >
-              Reset all filters
-            </button>
-          )}
-        </div>
-
-        {/* Roles Accordion List */}
-        {filteredJobs.length === 0 ? (
-          <div className="text-center py-16 px-4 rounded-3xl pro-glass-card border-dashed">
-            <Briefcase className="w-12 h-12 mx-auto text-slate-400 mb-4" />
-            <h3 className="text-lg font-bold text-secondary dark:text-primary mb-2 font-outfit">
-              No matching positions found
-            </h3>
-            <p className="text-sm text-slate-500 dark:text-[#a0a5b1] max-w-md mx-auto mb-6 font-nunitoSans">
-              We couldn&apos;t find any roles matching your current search criteria. Try resetting filters or submit an open application.
-            </p>
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="px-5 py-2.5 rounded-xl bg-tertiary text-secondary font-bold text-sm hover:opacity-90 transition-colors shadow-md shadow-tertiary/20 cursor-pointer font-nunitoSans"
-            >
-              Reset Filters
-            </button>
-          </div>
-        ) : (
-          <div className="space-y-5">
-            {filteredJobs.map((job, jIdx) => {
-              const isExpanded = expandedJobId === job.id;
-              const theme = departmentTheme[job.department] || departmentTheme.Marketing;
-              const DepartmentIcon = theme.accentIcon || Sparkles;
+          ) : (
+            filteredJobs.map((job) => {
+              const isOpen = expandedJobId === job.id;
+              const panelId = `job-panel-${job.id}`;
+              const btnId = `job-btn-${job.id}`;
 
               return (
-                <div
-                  id={job.slug}
+                <article
                   key={job.id}
-                  className={`rounded-3xl border transition-all duration-300 overflow-hidden bg-white dark:bg-[#031B34]/90 ${
-                    isExpanded
-                      ? "border-tertiary/70 shadow-xl shadow-tertiary/10 ring-1 ring-tertiary/30"
-                      : "border-cardBorderColorLight dark:border-cardBorderColorDark hover:border-tertiary/40 shadow-sm"
+                  id={job.slug}
+                  className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
+                    isOpen
+                      ? "bg-white/80 dark:bg-white/5 border-tertiary/50 shadow-sm"
+                      : "bg-white/80 dark:bg-white/5 border-gray-200 dark:border-white/10 hover:border-tertiary/40"
                   }`}
                 >
-                  {/* Collapsible Card Header */}
-                  <div
+                  <button
+                    id={btnId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
                     onClick={() => toggleJob(job.id)}
-                    className="p-6 sm:p-8 cursor-pointer select-none flex flex-col sm:flex-row sm:items-center justify-between gap-5 hover:bg-[#D2E6FF1F] dark:hover:bg-[#FFFFFF0A] transition-colors"
+                    className="w-full p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tertiary"
                   >
-                    <div className="flex-1">
-                      {/* Meta Tags Row */}
-                      <div className="flex flex-wrap items-center gap-2 mb-3">
-                        <span className="text-xs font-extrabold text-slate-400 dark:text-slate-500 mr-1 font-outfit">
-                          #{jIdx + 1}
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold font-poppins bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                          {job.department}
                         </span>
-
-                        {/* Department Badge */}
-                        <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold font-outfit ${theme.badgeBg}`}>
-                          <DepartmentIcon className="w-3.5 h-3.5" />
-                          <span>{job.department}</span>
+                        <span className="inline-flex items-center gap-1 text-xs text-labelGray dark:text-gray-300 font-nunitoSans">
+                          <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                          {job.location}
                         </span>
-
-                        {/* Openings Pill */}
-                        {job.openings && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00d2ff]/15 border border-[#00d2ff]/30 text-[#0088cc] dark:text-[#00d2ff] text-xs font-bold shadow-xs font-outfit">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#00d2ff] animate-ping" />
-                            <span>{job.openings}</span>
-                          </span>
-                        )}
-
-                        {/* Location badge */}
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-[#a0a5b1] font-nunitoSans">
-                          <MapPin className="w-3.5 h-3.5 text-[#12D576]" />
-                          <span>{job.location}</span>
+                        <span className="inline-flex items-center gap-1 text-xs text-labelGray dark:text-gray-300 font-nunitoSans">
+                          <Users className="w-3.5 h-3.5" aria-hidden="true" />
+                          {job.openings}
                         </span>
-
-                        <span className="text-slate-300 dark:text-slate-700">•</span>
-
-                        {/* Type badge */}
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-[#a0a5b1] font-nunitoSans">
-                          <Clock className="w-3.5 h-3.5 text-slate-400" />
-                          <span>{job.type}</span>
+                        <span className="inline-flex items-center gap-1 text-xs text-labelGray dark:text-gray-300 font-nunitoSans">
+                          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                          {job.experience}
                         </span>
                       </div>
 
-                      {/* Job Title */}
-                      <h3 className="text-xl sm:text-2xl font-bold font-outfit text-secondary dark:text-primary">
+                      <h3 className="text-xl font-semibold font-outfit text-secondary dark:text-white">
                         {job.title}
                       </h3>
-
-                      {!isExpanded && (
-                        <p className="mt-2 text-sm text-slate-600 dark:text-[#a0a5b1] line-clamp-2 font-nunitoSans leading-relaxed">
-                          {job.shortSummary}
-                        </p>
-                      )}
+                      <p className="text-sm text-labelGray dark:text-gray-300 font-nunitoSans max-w-2xl">
+                        {job.shortSummary}
+                      </p>
                     </div>
 
-                    {/* Quick CTA Actions */}
-                    <div className="flex items-center gap-3 self-end sm:self-center">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.location.href = getMailtoUrl(job.title);
-                        }}
-                        className="px-5 py-2.5 rounded-xl bg-tertiary/15 hover:bg-tertiary text-[#0f9f59] dark:text-tertiary hover:text-secondary font-bold text-xs sm:text-sm transition-all border border-tertiary/30 shadow-xs cursor-pointer font-nunitoSans"
+                    <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
+                      <span className="text-xs font-semibold font-poppins text-emerald-700 dark:text-tertiary">
+                        {isOpen ? "Hide details" : "View details"}
+                      </span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-emerald-700 dark:text-tertiary transition-transform duration-200 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={btnId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
                       >
-                        Quick Apply
-                      </button>
-
-                      <div className="w-10 h-10 rounded-2xl bg-cardBackgroundLight dark:bg-cardBackgroundDark flex items-center justify-center text-secondary dark:text-primary transition-colors border border-cardBorderColorLight dark:border-cardBorderColorDark">
-                        {isExpanded ? (
-                          <ChevronUp className="w-5 h-5 text-tertiary" />
-                        ) : (
-                          <ChevronDown className="w-5 h-5" />
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Expanded Card Details (Single-Page Drawer) */}
-                  {isExpanded && (
-                    <div className="px-6 pb-8 sm:px-8 border-t border-cardBorderColorLight dark:border-cardBorderColorDark pt-6 animate-drawer">
-                      {/* Overview */}
-                      <div className="mb-8">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#0f9f59] dark:text-tertiary mb-2 font-outfit">
-                          Role Overview
-                        </h4>
-                        <p className="text-slate-700 dark:text-[#cbd5e1] text-sm sm:text-base leading-relaxed font-nunitoSans">
-                          {job.overview}
-                        </p>
-                      </div>
-
-                      {/* Responsibilities */}
-                      <div className="mb-8">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#0f9f59] dark:text-tertiary mb-3 font-outfit">
-                          Key Responsibilities
-                        </h4>
-                        <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                          {job.responsibilities.map((resp, rIdx) => (
-                            <li
-                              key={rIdx}
-                              className="p-3.5 rounded-xl bg-cardBackgroundLight dark:bg-[#001938]/60 border border-cardBorderColorLight dark:border-cardBorderColorDark flex items-start gap-3 text-sm text-secondary dark:text-primary font-nunitoSans"
-                            >
-                              <CheckCircle2 className="w-4 h-4 text-[#12D576] shrink-0 mt-0.5" />
-                              <span>{resp}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Requirements */}
-                      <div className="mb-8">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#00d2ff] mb-3 font-outfit">
-                          Requirements & Qualifications
-                        </h4>
-                        <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                          {job.requirements.map((req, qIdx) => (
-                            <li
-                              key={qIdx}
-                              className="p-3.5 rounded-xl bg-cardBackgroundLight dark:bg-[#001938]/60 border border-cardBorderColorLight dark:border-cardBorderColorDark flex items-start gap-3 text-sm text-secondary dark:text-primary font-nunitoSans"
-                            >
-                              <span className="w-2 h-2 rounded-full bg-[#00d2ff] mt-2 shrink-0" />
-                              <span>{req}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Nice-to-haves / Preferred */}
-                      {job.niceToHave && job.niceToHave.length > 0 && (
-                        <div className="mb-8">
-                          <h4 className="text-xs font-bold uppercase tracking-wider text-[#8B5CF6] dark:text-[#DDD6FE] mb-3 font-outfit">
-                            {job.niceToHaveTitle || "Preferred"}
-                          </h4>
-                          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {job.niceToHave.map((nth, nIdx) => (
-                              <li
-                                key={nIdx}
-                                className="p-3.5 rounded-xl bg-cardBackgroundLight dark:bg-[#001938]/60 border border-cardBorderColorLight dark:border-cardBorderColorDark flex items-start gap-3 text-sm text-slate-600 dark:text-[#a0a5b1] font-nunitoSans"
-                              >
-                                <span className="w-2 h-2 rounded-full bg-[#8B5CF6] mt-2 shrink-0" />
-                                <span>{nth}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-
-                      {/* Compensation Highlight Card */}
-                      <div className="mb-8 p-5 rounded-2xl bg-cardBackgroundLight dark:bg-cardBackgroundDark border border-cardBorderColorLight dark:border-cardBorderColorDark flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="flex items-center gap-3.5">
-                          <div className="w-10 h-10 rounded-xl bg-[#12D576]/15 text-[#12D576] dark:text-[#00ff88] flex items-center justify-center shrink-0">
-                            <Award className="w-5 h-5" />
+                        <div className="px-6 pb-6 pt-2 border-t border-gray-200 dark:border-white/10 space-y-6">
+                          <div className="pt-3">
+                            <h4 className="text-sm font-semibold font-outfit text-secondary dark:text-white mb-2">
+                              Role Overview
+                            </h4>
+                            <p className="text-sm text-labelGray dark:text-gray-300 leading-relaxed font-nunitoSans">
+                              {job.overview}
+                            </p>
+                            {job.compensationNote && (
+                              <p className="mt-2 text-xs text-emerald-700 dark:text-tertiary font-medium font-poppins">
+                                Stipend: {job.compensationNote}
+                              </p>
+                            )}
                           </div>
-                          <div>
-                            <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider font-outfit">
-                              Compensation Model
-                            </span>
-                            <div className="text-base font-extrabold text-secondary dark:text-primary font-outfit">
-                              {job.salaryRange}
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                              <h4 className="text-sm font-semibold font-outfit text-secondary dark:text-white mb-3">
+                                Key Responsibilities
+                              </h4>
+                              <ul className="space-y-2.5">
+                                {job.responsibilities.map((item) => (
+                                  <li
+                                    key={item}
+                                    className="flex items-start gap-2.5 text-sm text-labelGray dark:text-gray-300 font-nunitoSans"
+                                  >
+                                    <CheckCircle2
+                                      className="w-4 h-4 mt-0.5 shrink-0 text-emerald-700 dark:text-tertiary"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="space-y-5">
+                              <div>
+                                <h4 className="text-sm font-semibold font-outfit text-secondary dark:text-white mb-3">
+                                  Requirements
+                                </h4>
+                                <ul className="flex flex-wrap gap-2">
+                                  {job.requirements.map((req) => (
+                                    <li
+                                      key={req}
+                                      className="px-3 py-1 rounded-full text-xs font-medium bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-secondary dark:text-slate-200 font-nunitoSans"
+                                    >
+                                      {req}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+
+                              {job.niceToHave && job.niceToHave.length > 0 && (
+                                <div>
+                                  <h4 className="text-sm font-semibold font-outfit text-secondary dark:text-white mb-2">
+                                    {job.niceToHaveTitle || "Nice to Have"}
+                                  </h4>
+                                  <ul className="space-y-1.5">
+                                    {job.niceToHave.map((nth) => (
+                                      <li
+                                        key={nth}
+                                        className="text-xs sm:text-sm text-labelGray dark:text-gray-300 font-nunitoSans flex items-start gap-2"
+                                      >
+                                        <span className="text-tertiary font-bold">&bull;</span>
+                                        <span>{nth}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
                             </div>
                           </div>
-                        </div>
-                        <div className="text-xs sm:text-sm text-slate-500 dark:text-[#a0a5b1] max-w-md sm:text-right font-medium font-nunitoSans">
-                          {job.compensationNote || "Performance-based monthly stipend with high growth potential"}
-                        </div>
-                      </div>
 
-                      {/* Interactive Apply Actions Footer */}
-                      <div className="pt-6 border-t border-cardBorderColorLight dark:border-cardBorderColorDark flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                        <div className="flex flex-wrap items-center gap-3">
-                          {/* Primary Apply via Email button */}
-                          <a
-                            href={getMailtoUrl(job.title)}
-                            className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#12D576] via-[#00ff88] to-[#00d2ff] hover:opacity-95 text-secondary font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-tertiary/20 transition-all font-nunitoSans cursor-pointer"
-                          >
-                            <Mail className="w-4 h-4" />
-                            <span>Apply via Email (Pre-filled)</span>
-                          </a>
-
-                          {/* WhatsApp / Phone Chat button */}
-                          <a
-                            href={getWhatsAppUrl(job.title)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-5 py-3.5 rounded-xl bg-cardBackgroundLight dark:bg-cardBackgroundDark hover:bg-[#D2E6FF4D] dark:hover:bg-[#FFFFFF26] border border-cardBorderColorLight dark:border-cardBorderColorDark text-secondary dark:text-primary font-semibold text-sm flex items-center justify-center gap-2 transition-all font-nunitoSans cursor-pointer"
-                          >
-                            <MessageCircle className="w-4 h-4 text-[#12D576] dark:text-[#00ff88]" />
-                            <span>Inquire on WhatsApp</span>
-                          </a>
+                          <div className="pt-4 border-t border-gray-200 dark:border-white/10 flex flex-wrap items-center gap-3">
+                            <a
+                              href={getMailtoUrl(job.title)}
+                              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-tertiary hover:opacity-95 text-secondary text-sm font-semibold font-poppins shadow-sm transition-[filter,transform] duration-200 active:scale-[0.98]"
+                            >
+                              <Mail className="w-4 h-4" aria-hidden="true" />
+                              <span>Apply Now</span>
+                            </a>
+                            <a
+                              href={getWhatsAppUrl(job.title)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-gray-200 dark:border-white/10 hover:border-tertiary text-secondary dark:text-white text-sm font-semibold font-poppins transition-colors duration-200"
+                            >
+                              <MessageCircle className="w-4 h-4 text-emerald-700 dark:text-tertiary" aria-hidden="true" />
+                              <span>WhatsApp</span>
+                            </a>
+                            <button
+                              type="button"
+                              onClick={(e) => handleShareRole(e, job)}
+                              className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-gray-200 dark:border-white/10 hover:border-tertiary text-labelGray dark:text-gray-300 hover:text-secondary dark:hover:text-white text-xs sm:text-sm font-medium font-poppins transition-colors duration-200"
+                            >
+                              {copiedJobId === job.id ? (
+                                <>
+                                  <Check className="w-4 h-4 text-emerald-700 dark:text-tertiary" aria-hidden="true" />
+                                  <span>Copied Link</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Share2 className="w-4 h-4" aria-hidden="true" />
+                                  <span>Share Role</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
                         </div>
-
-                        <div className="flex items-center gap-2 self-end sm:self-auto">
-                          {/* Share Role link */}
-                          <button
-                            type="button"
-                            onClick={(e) => handleShareRole(e, job)}
-                            className="px-4 py-3 rounded-xl bg-cardBackgroundLight dark:bg-cardBackgroundDark hover:bg-[#D2E6FF4D] dark:hover:bg-[#FFFFFF26] border border-cardBorderColorLight dark:border-cardBorderColorDark text-secondary dark:text-primary text-xs font-semibold flex items-center gap-2 transition-all font-nunitoSans cursor-pointer"
-                            title="Share Role Link"
-                          >
-                            {copiedJobId === job.id ? (
-                              <>
-                                <Check className="w-3.5 h-3.5 text-[#12D576] dark:text-[#00ff88]" />
-                                <span>Link Copied</span>
-                              </>
-                            ) : (
-                              <>
-                                <Share2 className="w-3.5 h-3.5" />
-                                <span>Share</span>
-                              </>
-                            )}
-                          </button>
-
-                          {/* Copy email button */}
-                          <button
-                            type="button"
-                            onClick={handleCopyEmail}
-                            className="px-4 py-3 rounded-xl bg-cardBackgroundLight dark:bg-cardBackgroundDark hover:bg-[#D2E6FF4D] dark:hover:bg-[#FFFFFF26] border border-cardBorderColorLight dark:border-cardBorderColorDark text-secondary dark:text-primary text-xs font-semibold flex items-center gap-2 transition-all font-nunitoSans cursor-pointer"
-                          >
-                            {copiedEmail ? (
-                              <>
-                                <Check className="w-3.5 h-3.5 text-[#12D576] dark:text-[#00ff88]" />
-                                <span>Copied Email</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3.5 h-3.5" />
-                                <span>Copy Email</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </article>
               );
-            })}
-          </div>
-        )}
+            })
+          )}
+        </div>
       </div>
     </section>
   );

@@ -41,7 +41,7 @@ const BookMeetCta = () => {
     <div style={wrapperStyle} className="group">
       <button
         onClick={() =>
-          window.open("https://calendar.app.google/DwaR8QDDAotwnafu5")
+          window.open("https://calendar.app.google/DwaR8QDDAotwnafu5", "_blank", "noopener,noreferrer")
         }
         aria-label="Schedule a meeting"
         style={buttonStyle}

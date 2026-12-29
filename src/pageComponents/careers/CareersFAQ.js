@@ -1,90 +1,97 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, ChevronUp, HelpCircle, MessageCircle, Mail } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, MessageCircle, Mail } from "lucide-react";
 import { careersFaqs, careersConfig } from "../../data/careersData";
+import { Reveal } from "../../components/common/ScrollMotion";
 
 const CareersFAQ = () => {
   const [openIdx, setOpenIdx] = useState(0);
 
   const toggle = (idx) => {
-    setOpenIdx((prev) => (prev === idx ? null : idx));
+    setOpenIdx((prev) => (prev === idx ? -1 : idx));
   };
 
   return (
-    <section id="faq" className="py-20 bg-white/40 dark:bg-[#021327]/40 relative">
+    <section id="faq" className="py-16 sm:py-20 bg-gray-50/70 dark:bg-white/[0.02]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12D576]/10 border border-[#12D576]/25 text-[#0f9f59] dark:text-[#00ff88] text-xs font-semibold tracking-wide uppercase mb-3 font-outfit">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Got Questions?</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-outfit text-secondary dark:text-primary">
+        <Reveal className="text-center max-w-2xl mx-auto mb-10">
+          <p className="text-sm font-medium text-emerald-700 dark:text-tertiary font-nunitoSans mb-2">
+            Frequently asked
+          </p>
+          <h2 className="text-2xl sm:text-4xl font-semibold font-outfit text-secondary dark:text-white tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-[#a0a5b1] font-nunitoSans leading-relaxed">
-            Everything you need to know about our hybrid internship program, performance-based stipend, and application roadmap.
+          <p className="mt-3 text-sm sm:text-base text-labelGray dark:text-gray-300 font-nunitoSans">
+            Everything you need to know about our hybrid internship program, stipend, and hiring
+            roadmap.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {careersFaqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
+            const panelId = `careers-faq-panel-${idx}`;
+            const btnId = `careers-faq-btn-${idx}`;
 
             return (
               <div
-                key={idx}
-                className={`rounded-2xl transition-all duration-300 overflow-hidden ${
+                key={faq.question}
+                className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
                   isOpen
-                    ? "pro-glass-card border-tertiary/60 shadow-lg shadow-tertiary/5 ring-1 ring-tertiary/20"
-                    : "bg-white/80 dark:bg-[#031B34]/60 border border-cardBorderColorLight dark:border-cardBorderColorDark hover:border-tertiary/40"
+                    ? "bg-white/80 dark:bg-white/5 border-tertiary/50 shadow-sm"
+                    : "bg-white/80 dark:bg-white/5 border-gray-200 dark:border-white/10 hover:border-tertiary/40"
                 }`}
               >
-                <button
-                  type="button"
-                  onClick={() => toggle(idx)}
-                  className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 select-none focus:outline-none cursor-pointer"
-                  aria-expanded={isOpen}
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span className="text-xs font-extrabold text-[#12D576]/70 dark:text-[#00ff88]/70 font-outfit">
-                      {(idx + 1).toString().padStart(2, "0")}
-                    </span>
-                    <span className="text-base sm:text-lg font-bold font-outfit text-secondary dark:text-primary">
-                      {faq.question}
-                    </span>
-                  </div>
-                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors border ${
-                    isOpen
-                      ? "bg-tertiary/15 border-tertiary/30 text-tertiary"
-                      : "bg-cardBackgroundLight dark:bg-cardBackgroundDark border-cardBorderColorLight dark:border-cardBorderColorDark text-secondary dark:text-primary"
-                  }`}>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-tertiary" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4" />
-                    )}
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-6 sm:px-7 pb-6 pt-1 text-sm sm:text-base text-slate-600 dark:text-[#a0a5b1] leading-relaxed border-t border-cardBorderColorLight dark:border-cardBorderColorDark font-nunitoSans animate-drawer">
-                    {faq.answer}
-                  </div>
-                )}
+                <h3>
+                  <button
+                    id={btnId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggle(idx)}
+                    className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-outfit text-base sm:text-lg font-semibold text-secondary dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tertiary"
+                  >
+                    <span>{faq.question}</span>
+                    <ChevronDown
+                      className={`w-5 h-5 shrink-0 text-emerald-700 dark:text-tertiary transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </h3>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={btnId}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-6 pb-5 text-sm sm:text-base text-labelGray dark:text-gray-300 leading-relaxed font-nunitoSans">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
         </div>
 
-        {/* Quick Contact Footer Bar */}
-        <div className="mt-12 p-6 rounded-2xl pro-glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-center sm:text-left">
+        <div className="mt-10 p-6 rounded-2xl bg-white/80 dark:bg-white/5 border border-gray-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-center sm:text-left">
           <div>
-            <h4 className="text-base font-bold font-outfit text-secondary dark:text-primary">
+            <h4 className="text-base font-semibold font-outfit text-secondary dark:text-white">
               Still have a question before applying?
             </h4>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-[#a0a5b1] font-nunitoSans mt-0.5">
-              Our talent team is available on WhatsApp or email to answer any queries.
+            <p className="text-xs sm:text-sm text-labelGray dark:text-gray-300 font-nunitoSans mt-0.5">
+              Our talent team is available on WhatsApp or email.
             </p>
           </div>
           <div className="flex items-center justify-center gap-3">
@@ -94,18 +101,18 @@ const CareersFAQ = () => {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-xl bg-tertiary/15 hover:bg-tertiary text-[#0f9f59] dark:text-tertiary hover:text-secondary border border-tertiary/30 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all font-nunitoSans cursor-pointer"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-tertiary/15 hover:bg-tertiary text-emerald-700 dark:text-tertiary hover:text-secondary border border-tertiary/30 text-xs sm:text-sm font-semibold font-poppins transition-colors duration-200"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
+              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
               <span>WhatsApp</span>
             </a>
             <a
               href={`mailto:${careersConfig.applicationEmail}?subject=${encodeURIComponent(
                 "Question about SecureDApp Careers"
               )}`}
-              className="px-4 py-2 rounded-xl bg-cardBackgroundLight dark:bg-cardBackgroundDark hover:bg-[#D2E6FF4D] dark:hover:bg-[#FFFFFF26] border border-cardBorderColorLight dark:border-cardBorderColorDark text-secondary dark:text-primary text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all font-nunitoSans cursor-pointer"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 hover:border-tertiary text-secondary dark:text-white text-xs sm:text-sm font-semibold font-poppins transition-colors duration-200"
             >
-              <Mail className="w-3.5 h-3.5" />
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Email HR</span>
             </a>
           </div>

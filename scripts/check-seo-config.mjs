@@ -167,7 +167,7 @@ for (const file of [
   "src/AuditExpress/components/Footer.tsx",
   "src/App.js",
 ]) {
-  assert.doesNotMatch(read(file), /solidity-shield-vulnerabilities|to:\s*["']\/careers["']/);
+  assert.doesNotMatch(read(file), /solidity-shield-vulnerabilities/);
 }
 
 // Robots blocks ekit crawl waste

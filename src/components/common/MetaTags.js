@@ -116,6 +116,8 @@ const MetaTags = ({ data }) => {
     name: "securedapp.io",
   };
 
+  const safeJsonLd = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
+
   return (
     <Head>
       <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -165,7 +167,7 @@ const MetaTags = ({ data }) => {
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(orgSchema) }}
       />
       {data.customSchema || data.schema ? (
         Array.isArray(data.customSchema || data.schema) ? (
@@ -173,14 +175,14 @@ const MetaTags = ({ data }) => {
             <script
               key={idx}
               type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }}
+              dangerouslySetInnerHTML={{ __html: safeJsonLd(s) }}
             />
           ))
         ) : (
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(data.customSchema || data.schema),
+              __html: safeJsonLd(data.customSchema || data.schema),
             }}
           />
         )
@@ -188,11 +190,11 @@ const MetaTags = ({ data }) => {
         <>
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(webSchema) }}
+            dangerouslySetInnerHTML={{ __html: safeJsonLd(webSchema) }}
           />
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+            dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
           />
         </>
       )}
