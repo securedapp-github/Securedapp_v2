@@ -676,6 +676,7 @@ export default function PQCMigrationPage() {
                     { label: "Fintech", href: "/pqc-migration-as-a-service/fintech" },
                     { label: "Insurance", href: "/pqc-migration-as-a-service/insurance" },
                     { label: "SaaS & Cloud", href: "/pqc-migration-as-a-service/saas-cloud" },
+                    { label: "Telecom", href: "/pqc-migration-as-a-service/telecom" },
                   ].map((item) => (
                     <Link
                       key={item.href}

@@ -129,7 +129,7 @@ function DecentralizedIdentity() {
           {/* ── Hero Section ─────────────────────────────────────────────── */}
           <section className="relative overflow-hidden border-b border-gray-200 dark:border-white/10 bg-grid">
             <div
-              className="pointer-events-none absolute -top-24 right-0 h-[380px] w-[420px] rounded-full bg-tertiary/10 blur-3xl"
+              className="pointer-events-none absolute -top-24 right-0 h-[380px] w-[420px] rounded-full bg-tertiary/10 dark:bg-tertiary/20 blur-3xl"
               aria-hidden="true"
             />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
@@ -140,7 +140,7 @@ function DecentralizedIdentity() {
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="lg:col-span-7 space-y-6"
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-tertiary/30 bg-tertiary/10 px-4 py-1.5 text-xs font-semibold font-poppins tracking-wide text-emerald-700 dark:text-tertiary">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-tertiary/30 dark:border-tertiary/50 bg-tertiary/10 dark:bg-tertiary/20 px-4 py-1.5 text-xs font-semibold font-poppins tracking-wide text-emerald-700 dark:text-tertiary">
                     <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>SecureX-DID &middot; W3C Open Standards</span>
                   </div>
@@ -174,7 +174,7 @@ function DecentralizedIdentity() {
                         href="https://www.w3.org/TR/did-core/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-emerald-700 dark:text-tertiary underline decoration-tertiary/60 underline-offset-4 hover:decoration-tertiary"
+                        className="font-semibold text-emerald-700 dark:text-tertiary underline decoration-emerald-700/50 dark:decoration-tertiary/50 underline-offset-4 hover:decoration-emerald-700 dark:hover:decoration-tertiary"
                       >
                         W3C Decentralized Identifiers (DID) v1.0
                       </a>{" "}
@@ -183,7 +183,7 @@ function DecentralizedIdentity() {
                         href="https://www.w3.org/TR/vc-data-model-2.0/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-emerald-700 dark:text-tertiary underline decoration-tertiary/60 underline-offset-4 hover:decoration-tertiary"
+                        className="font-semibold text-emerald-700 dark:text-tertiary underline decoration-emerald-700/50 dark:decoration-tertiary/50 underline-offset-4 hover:decoration-emerald-700 dark:hover:decoration-tertiary"
                       >
                         W3C Verifiable Credentials Data Model v2.0
                       </a>
@@ -195,7 +195,7 @@ function DecentralizedIdentity() {
                     <button
                       type="button"
                       onClick={handleBookMeeting}
-                      className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-tertiary hover:opacity-95 px-7 py-3.5 text-sm font-bold font-outfit text-secondary shadow-sm transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-secondary"
+                      className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-tertiary hover:brightness-110 px-7 py-3.5 text-sm font-semibold font-poppins text-secondary shadow-sm transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary dark:focus-visible:ring-tertiary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-secondary"
                     >
                       <Calendar className="w-4 h-4" aria-hidden="true" />
                       <span>Book a Meeting</span>
@@ -203,7 +203,7 @@ function DecentralizedIdentity() {
                     <button
                       type="button"
                       onClick={handleGetStarted}
-                      className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 dark:border-white/10 px-7 py-3.5 text-sm font-semibold font-poppins text-secondary dark:text-white transition-colors duration-200 hover:border-tertiary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-secondary"
+                      className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 dark:border-white/10 px-7 py-3.5 text-sm font-semibold font-poppins text-secondary dark:text-white transition-colors duration-200 hover:border-tertiary dark:hover:border-tertiary active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary dark:focus-visible:ring-tertiary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-secondary"
                     >
                       <span>Get Started</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -225,7 +225,7 @@ function DecentralizedIdentity() {
                   transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                   className="lg:col-span-5"
                 >
-                  <div className="relative mx-auto max-w-md lg:max-w-none overflow-hidden rounded-3xl border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 p-3 backdrop-blur-md">
+                  <div className="relative mx-auto max-w-md lg:max-w-none overflow-hidden rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 p-3 backdrop-blur-md">
                     <Image
                       src="/assets/images/ServicePages/s10-hero.webp"
                       alt="SecureX-DID Self-Sovereign Identity Platform architecture illustration"
@@ -274,7 +274,7 @@ function DecentralizedIdentity() {
                   identity. A hospital needs to know the insurance policy is active. Neither of
                   them needs the date of birth, home address and photograph bundled together.
                 </p>
-                <div className="rounded-2xl border border-tertiary/30 bg-tertiary/10 p-5 text-secondary dark:text-white font-medium">
+                <div className="rounded-2xl border border-tertiary/30 dark:border-tertiary/50 bg-tertiary/10 dark:bg-tertiary/20 p-5 text-secondary dark:text-white font-medium">
                   That gap is exactly what a self-sovereign identity platform closes. You receive
                   proof of the one fact you asked about, and everything else stays in the
                   user&rsquo;s wallet.
@@ -284,7 +284,7 @@ function DecentralizedIdentity() {
           </section>
 
           {/* ── What Is SSI & What Is DID ────────────────────────────────── */}
-          <section className="border-y border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.02]">
+          <section className="border-y border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-14">
               <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-5">
@@ -327,7 +327,7 @@ function DecentralizedIdentity() {
                   {didRoles.map((item) => (
                     <StaggerItem key={item.role}>
                       <div className={`h-full p-6 ${cardClass}`}>
-                        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/10 dark:bg-tertiary/25 text-emerald-700 dark:text-tertiary">
                           <RenderIcon name={item.icon} className="w-5 h-5" />
                         </div>
                         <h3 className="font-outfit text-xl font-semibold text-secondary dark:text-white">
@@ -372,7 +372,7 @@ function DecentralizedIdentity() {
               <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10">
                 <table className="w-full min-w-[600px] text-left border-collapse">
                   <thead>
-                    <tr className="bg-white/80 dark:bg-white/5 border-b border-gray-200 dark:border-white/10">
+                    <tr className="bg-white dark:bg-white/5 border-b border-gray-200 dark:border-white/10">
                       <th
                         scope="col"
                         className="py-4 px-6 text-xs font-semibold font-poppins uppercase tracking-wider text-labelGray dark:text-gray-300 w-1/4"
@@ -425,7 +425,7 @@ function DecentralizedIdentity() {
           </section>
 
           {/* ── Four Building Blocks ─────────────────────────────────────── */}
-          <section className="border-y border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.02]">
+          <section className="border-y border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
               <Reveal className="max-w-3xl mb-10">
                 <span className="text-sm font-medium text-emerald-700 dark:text-tertiary">
@@ -441,10 +441,10 @@ function DecentralizedIdentity() {
                   <StaggerItem key={block.number}>
                     <div className={`h-full p-7 flex flex-col gap-3 ${cardClass}`}>
                       <div className="flex items-center justify-between">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/10 dark:bg-tertiary/25 text-emerald-700 dark:text-tertiary">
                           <RenderIcon name={block.icon} className="w-5 h-5" />
                         </div>
-                        <span className="font-poppins text-xs font-semibold tracking-widest text-labelGray dark:text-gray-400">
+                        <span className="font-poppins text-xs font-semibold tracking-widest text-labelGray dark:text-gray-300">
                           {block.number}
                         </span>
                       </div>
@@ -480,7 +480,7 @@ function DecentralizedIdentity() {
                 <StaggerItem key={item.step}>
                   <div className={`h-full p-5 flex flex-col gap-3 ${cardClass}`}>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-tertiary/10 dark:bg-tertiary/25 text-emerald-700 dark:text-tertiary">
                         <RenderIcon name={item.icon} className="w-4 h-4" />
                       </span>
                       <span className="font-poppins text-xs font-bold text-emerald-700 dark:text-tertiary">
@@ -499,8 +499,8 @@ function DecentralizedIdentity() {
             </StaggerGrid>
 
             <Reveal delay={0.05}>
-              <div className="mt-8 flex items-start gap-4 rounded-2xl border border-tertiary/30 bg-tertiary/10 p-6">
-                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+              <div className="mt-8 flex items-start gap-4 rounded-2xl border border-tertiary/30 dark:border-tertiary/50 bg-tertiary/10 dark:bg-tertiary/20 p-6">
+                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tertiary/15 dark:bg-tertiary/20 text-emerald-700 dark:text-tertiary">
                   <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <p className="text-sm sm:text-base leading-relaxed text-secondary dark:text-slate-100">
@@ -513,7 +513,7 @@ function DecentralizedIdentity() {
           </section>
 
           {/* ── What You Get With SecureX-DID ────────────────────────────── */}
-          <section className="border-y border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.02]">
+          <section className="border-y border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
               <Reveal className="max-w-3xl mb-10 space-y-3">
                 <span className="text-sm font-medium text-emerald-700 dark:text-tertiary">
@@ -534,11 +534,11 @@ function DecentralizedIdentity() {
                   <StaggerItem key={cap.title}>
                     <div className={`h-full p-6 flex flex-col gap-3 ${cardClass}`}>
                       <div className="flex items-center justify-between gap-2">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/10 dark:bg-tertiary/25 text-emerald-700 dark:text-tertiary">
                           <RenderIcon name={cap.icon} className="w-5 h-5" />
                         </div>
                         {cap.badge && (
-                          <span className="rounded-full border border-tertiary/30 bg-tertiary/10 px-3 py-0.5 text-[11px] font-semibold font-poppins text-emerald-700 dark:text-tertiary">
+                          <span className="rounded-full border border-tertiary/30 dark:border-tertiary/50 bg-tertiary/10 dark:bg-tertiary/20 px-3 py-0.5 text-[11px] font-semibold font-poppins text-emerald-700 dark:text-tertiary">
                             {cap.badge}
                           </span>
                         )}
@@ -574,7 +574,7 @@ function DecentralizedIdentity() {
               <StaggerItem>
                 <div className={`h-full p-7 ${cardClass}`}>
                   <div className="mb-5 inline-flex items-center gap-3 font-outfit text-xl font-semibold text-secondary dark:text-white">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tertiary/10 dark:bg-tertiary/25 text-emerald-700 dark:text-tertiary">
                       <Building2 className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span>For Organisations</span>
@@ -601,7 +601,7 @@ function DecentralizedIdentity() {
               <StaggerItem>
                 <div className={`h-full p-7 ${cardClass}`}>
                   <div className="mb-5 inline-flex items-center gap-3 font-outfit text-xl font-semibold text-secondary dark:text-white">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tertiary/10 dark:bg-tertiary/25 text-emerald-700 dark:text-tertiary">
                       <Code2 className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span>For Developers</span>
@@ -628,7 +628,7 @@ function DecentralizedIdentity() {
           </section>
 
           {/* ── Use Cases ────────────────────────────────────────────────── */}
-          <section className="border-y border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.02]">
+          <section className="border-y border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
               <Reveal className="max-w-3xl mb-10 space-y-3">
                 <span className="text-sm font-medium text-emerald-700 dark:text-tertiary">
@@ -647,7 +647,7 @@ function DecentralizedIdentity() {
                 {useCases.map((uc) => (
                   <StaggerItem key={uc.sector}>
                     <div className={`h-full p-6 flex flex-col gap-3 ${cardClass}`}>
-                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tertiary/10 dark:bg-tertiary/25 text-emerald-700 dark:text-tertiary">
                         <RenderIcon name={uc.icon} className="w-5 h-5" />
                       </div>
                       <h3 className="font-outfit text-lg font-semibold text-secondary dark:text-white">
@@ -770,7 +770,7 @@ function DecentralizedIdentity() {
           </section>
 
           {/* ── Why Choose SecureDApp ────────────────────────────────────── */}
-          <section className="border-y border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-white/[0.02]">
+          <section className="border-y border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
               <Reveal className="max-w-3xl mb-10 space-y-3">
                 <span className="text-sm font-medium text-emerald-700 dark:text-tertiary">
@@ -790,7 +790,7 @@ function DecentralizedIdentity() {
                 {whySecureDApp.map((item) => (
                   <StaggerItem key={item.title}>
                     <div className={`h-full p-5 flex flex-col gap-3 ${cardClass}`}>
-                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tertiary/15 text-emerald-700 dark:text-tertiary">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tertiary/10 dark:bg-tertiary/25 text-emerald-700 dark:text-tertiary">
                         <RenderIcon name={item.icon} className="w-5 h-5" />
                       </div>
                       <h3 className="font-outfit text-base font-semibold text-secondary dark:text-white">
@@ -820,7 +820,7 @@ function DecentralizedIdentity() {
                       href={post.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 px-4 py-2 text-sm font-semibold font-poppins text-secondary dark:text-slate-200 transition-colors duration-200 hover:border-tertiary hover:text-emerald-700 dark:hover:text-tertiary"
+                      className="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-2 text-sm font-semibold font-poppins text-secondary dark:text-slate-200 transition-colors duration-200 hover:border-tertiary dark:hover:border-tertiary hover:text-emerald-700 dark:hover:text-tertiary"
                     >
                       <span>{post.label}</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -850,11 +850,10 @@ function DecentralizedIdentity() {
                 return (
                   <div
                     key={faq.q}
-                    className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
-                      isOpen
-                        ? "border-tertiary/50 bg-white/80 dark:bg-white/5 shadow-sm"
-                        : "border-gray-200 dark:border-white/10 bg-white/80 dark:bg-white/5 hover:border-tertiary/40"
-                    }`}
+                    className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${isOpen
+                      ? "border-tertiary/60 dark:border-tertiary/60 bg-white dark:bg-white/5 shadow-sm"
+                      : "border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 hover:border-tertiary/40 dark:border-tertiary/40"
+                      }`}
                   >
                     <h3>
                       <button
@@ -863,13 +862,12 @@ function DecentralizedIdentity() {
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => toggleFaq(idx)}
-                        className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-outfit text-base sm:text-lg font-semibold text-secondary dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tertiary"
+                        className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-outfit text-base sm:text-lg font-semibold text-secondary dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tertiary dark:focus-visible:ring-tertiary"
                       >
                         <span>{faq.q}</span>
                         <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-emerald-700 dark:text-tertiary transition-transform duration-200 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
+                          className={`h-5 w-5 shrink-0 text-emerald-700 dark:text-tertiary transition-transform duration-200 ${isOpen ? "rotate-180" : ""
+                            }`}
                           aria-hidden="true"
                         />
                       </button>
@@ -903,7 +901,7 @@ function DecentralizedIdentity() {
             <Reveal>
               <div className="relative overflow-hidden rounded-3xl bg-secondary dark:bg-white/5 border border-white/10 px-6 py-12 sm:px-12 sm:py-16 text-center text-white">
                 <div
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,213,118,0.15),transparent_50%)]"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(18,213,118,0.18),transparent_50%)]"
                   aria-hidden="true"
                 />
                 <div className="relative max-w-2xl mx-auto space-y-5">
@@ -925,7 +923,7 @@ function DecentralizedIdentity() {
                     <button
                       type="button"
                       onClick={handleBookMeeting}
-                      className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-tertiary hover:opacity-95 px-7 py-3.5 text-sm font-bold font-outfit text-secondary shadow-sm transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
+                      className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-tertiary hover:brightness-110 px-7 py-3.5 text-sm font-semibold font-poppins text-secondary shadow-sm transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
                     >
                       <Calendar className="w-4 h-4" aria-hidden="true" />
                       <span>Book a Meeting</span>
@@ -933,7 +931,7 @@ function DecentralizedIdentity() {
                     <button
                       type="button"
                       onClick={handleGetStarted}
-                      className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold font-poppins text-white transition-colors duration-200 hover:border-tertiary hover:text-tertiary active:scale-[0.98]"
+                      className="min-h-[44px] cursor-pointer inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold font-poppins text-white transition-colors duration-200 hover:border-tertiary dark:hover:border-tertiary hover:text-tertiary active:scale-[0.98]"
                     >
                       <span>Get Started</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
