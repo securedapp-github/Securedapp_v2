@@ -50,8 +50,8 @@ export function CursorFollowerRing() {
         if (isInteractive === active) return;
         isInteractive = active;
         gsap.to(glow, {
-          scale: active ? 1.35 : 1,
-          opacity: active ? 0.92 : 0.65,
+          scale: active ? 1.2 : 1,
+          opacity: active ? 0.72 : 0.48,
           duration: 0.35,
           ease: "power2.out",
           overwrite: "auto",
@@ -62,7 +62,7 @@ export function CursorFollowerRing() {
         if (!visible) {
           visible = true;
           gsap.set(glow, { x: e.clientX, y: e.clientY });
-          gsap.to(glow, { opacity: 0.65, duration: 0.35, ease: "power2.out" });
+          gsap.to(glow, { opacity: 0.48, duration: 0.35, ease: "power2.out" });
         }
         moveX(e.clientX);
         moveY(e.clientY);
@@ -86,7 +86,7 @@ export function CursorFollowerRing() {
       };
 
       const handleUp = () => {
-        gsap.to(glow, { scale: isInteractive ? 1.35 : 1, duration: 0.28, ease: "power2.out" });
+        gsap.to(glow, { scale: isInteractive ? 1.2 : 1, duration: 0.28, ease: "power2.out" });
       };
 
       window.addEventListener("pointermove", handleMove, { passive: true });
@@ -127,8 +127,8 @@ export function CursorFollowerRing() {
       if (fadeTimer) clearTimeout(fadeTimer);
       gsap.set(glow, { x: touch.clientX, y: touch.clientY, scale: 0.85 });
       gsap.to(glow, {
-        opacity: 0.78,
-        scale: 1.1,
+        opacity: 0.62,
+        scale: 1.0,
         duration: 0.22,
         ease: "power2.out",
         overwrite: "auto",
@@ -168,7 +168,7 @@ export function CursorFollowerRing() {
     <div
       ref={glowRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[95] -ml-16 -mt-16 w-32 h-32 rounded-full bg-tertiary/15 dark:bg-tertiary/20 blur-2xl opacity-0 will-change-transform"
+      className="pointer-events-none fixed top-0 left-0 z-[95] -ml-3.5 -mt-3.5 w-7 h-7 rounded-full bg-tertiary/20 dark:bg-tertiary/25 blur-md opacity-0 will-change-transform"
     />
   );
 }
@@ -276,8 +276,8 @@ export function AmbientGridSpotlight({
       <div
         ref={spotRef}
         aria-hidden="true"
-        className={`pointer-events-none absolute top-0 left-0 -ml-56 -mt-56 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-0 will-change-transform ${
-          darkSurface ? "bg-tertiary/[0.18]" : "bg-tertiary/[0.16] dark:bg-tertiary/[0.18]"
+        className={`pointer-events-none absolute top-0 left-0 -ml-14 -mt-14 w-28 h-28 rounded-full blur-2xl opacity-0 will-change-transform ${
+          darkSurface ? "bg-tertiary/[0.11]" : "bg-tertiary/[0.10] dark:bg-tertiary/[0.12]"
         }`}
       />
 
@@ -364,7 +364,7 @@ export function SpotlightCard({ children, className = "", as: Tag = "div" }) {
         ref={glowRef}
         data-spotlight-glow="true"
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-0 -ml-28 -mt-28 w-56 h-56 rounded-full bg-tertiary/[0.12] dark:bg-tertiary/[0.14] blur-2xl opacity-0 will-change-transform"
+        className="pointer-events-none absolute top-0 left-0 z-0 -ml-14 -mt-14 w-28 h-28 rounded-full bg-tertiary/[0.10] dark:bg-tertiary/[0.12] blur-xl opacity-0 will-change-transform"
       />
       {children}
     </Tag>

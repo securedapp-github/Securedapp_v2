@@ -793,7 +793,7 @@ export default function BankingBaseSatellitePage({
                     {config.interactive.intro}
                   </p>
                 </Reveal>
-                {renderInteractiveWidget({ openConsultation })}
+                {renderInteractiveWidget({ openConsultation, openChecklist })}
               </div>
             </section>
           )}
